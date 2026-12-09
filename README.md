@@ -1,37 +1,50 @@
-[![Donate](https://img.shields.io/badge/-%E2%99%A5%20Donate-%23ff69b4)](https://hmlendea.go.ro/fund.html) [![Latest Release](https://img.shields.io/github/v/release/hmlendea/steamguard.totp)](https://github.com/hmlendea/steamguard.totp/releases/latest) [![Build Status](https://github.com/hmlendea/steamguard.totp/actions/workflows/dotnet.yml/badge.svg)](https://github.com/hmlendea/steamguard.totp/actions/workflows/dotnet.yml)
+[![Donate](https://img.shields.io/badge/-%E2%99%A5%20Donate-%23ff69b4)](https://hmlendea.go.ro/fund.html)
+[![Latest Release](https://img.shields.io/github/v/release/hmlendea/steamguard.totp)](https://github.com/hmlendea/steamguard.totp/releases/latest)
+[![Build Status](https://github.com/hmlendea/steamguard.totp/actions/workflows/dotnet.yml/badge.svg)](https://github.com/hmlendea/steamguard.totp/actions/workflows/dotnet.yml)
+[![NuGet](https://img.shields.io/nuget/v/SteamGuard.TOTP)](https://nuget.org/packages/SteamGuard.TOTP)
+[![License](https://img.shields.io/github/license/hmlendea/steamguard.totp)](https://github.com/hmlendea/steamguard.totp/blob/master/LICENSE)
 
 # SteamGuard.TOTP
 
 A lightweight .NET library for generating Steam Guard authentication codes from a Steam shared secret (Base32 TOTP key).
 
-## Features
+## 📑 Table of Contents
 
-- Generates 5-character Steam Guard codes.
-- Uses the Steam-compatible character set: `23456789BCDFGHJKMNPQRTVWXY`.
-- Small API surface with interface-based abstractions.
+- [Capabilities](#capabilities)
+- [Usage](#usage)
+  - [Examples](#examples)
+- [Installation](#installation)
+  - [Package Manager Installation](#package-manager-installation)
+- [Compatibility](#compatibility)
+- [Privacy and Data](#privacy-and-data)
+- [Development](#development)
+  - [Requirements](#requirements)
+  - [Setup](#setup)
+  - [Build](#build)
+  - [Test](#test)
+  - [Continuous Integration](#continuous-integration)
+- [GitHub Actions](#github-actions)
+- [Project Structure](#project-structure)
+  - [Projects and Packages](#projects-and-packages)
+  - [Directories](#directories)
+- [Architecture](#architecture)
+- [Documentation](#documentation)
+- [Contributing](#contributing)
+- [Code of Conduct](#code-of-conduct)
+- [Related Projects](#related-projects)
+- [Security](#security)
+- [Support](#support)
+- [Project Engagement](#project-engagement)
+- [License](#license)
+
+## ✨ Capabilities
+
+- Generates 5-character Steam Guard authentication codes.
+- Uses the Steam-compatible character set `23456789BCDFGHJKMNPQRTVWXY`.
+- Exposes a small, interface-based API surface.
 - Supports dependency injection for deterministic testing through `ITimeStepProvider`.
 
-## Installation
-
-[![Get it from NuGet](https://raw.githubusercontent.com/hmlendea/readme-assets/master/badges/stores/nuget.png)](https://nuget.org/packages/SteamGuard.TOTP)
-
-### .NET CLI
-
-```bash
-dotnet add package SteamGuard.TOTP
-```
-
-### Package Manager Console
-
-```powershell
-Install-Package SteamGuard.TOTP
-```
-
-## Target Framework
-
-The project currently targets `net10.0`.
-
-## Quick Start
+## 🚀 Usage
 
 ```csharp
 using SteamGuard.TOTP;
@@ -43,48 +56,21 @@ string code = steamGuard.GenerateAuthenticationCode(sharedSecret);
 Console.WriteLine(code); // e.g. "D57RM"
 ```
 
-## API Overview
-
-### `ISteamGuard`
-
-```csharp
-public interface ISteamGuard
-{
-		string GenerateAuthenticationCode(string totpKey);
-}
-```
-
-### `ITimeStepProvider`
-
-```csharp
-public interface ITimeStepProvider
-{
-		long GetCurrentTimeStep();
-}
-```
-
-### `SteamGuard`
-
-- `SteamGuard()`
-	Uses the default system-based time-step provider.
-- `SteamGuard(ITimeStepProvider timeStepProvider)`
-	Uses a custom provider (useful for tests and reproducible output).
-
-## Deterministic Example (Testing)
+The `ITimeStepProvider` abstraction allows a custom time source to be supplied for reproducible output:
 
 ```csharp
 using SteamGuard.TOTP;
 
 public sealed class FixedTimeStepProvider : ITimeStepProvider
 {
-		private readonly long timeStep;
+	private readonly long timeStep;
 
-		public FixedTimeStepProvider(long timeStep)
-		{
-				this.timeStep = timeStep;
-		}
+	public FixedTimeStepProvider(long timeStep)
+	{
+		this.timeStep = timeStep;
+	}
 
-		public long GetCurrentTimeStep() => timeStep;
+	public long GetCurrentTimeStep() => timeStep;
 }
 
 ISteamGuard steamGuard = new SteamGuard(new FixedTimeStepProvider(613));
@@ -92,61 +78,155 @@ string code = steamGuard.GenerateAuthenticationCode("DPNAMYILQFCAOTVS32XGGV3DSX5
 // code == "D57RM"
 ```
 
-## Input Notes
+### Examples
 
-- `totpKey` is expected to be a Base32 secret.
-- The current implementation does not perform explicit input validation.
-- From the current test suite:
-	- Passing `""` throws `InvalidOperationException`.
-	- Passing `null` throws `NullReferenceException`.
+- `ISteamGuard` — the public contract for code generation. `SteamGuard` provides the default system-based time-step provider and an overload accepting a custom `ITimeStepProvider`.
+- `ITimeStepProvider` — the time abstraction that returns the current time step, used to make code generation deterministic in tests.
 
-If strict validation behavior is needed, perform input checks before calling the library.
+`totpKey` is expected to be a Base32 secret. The current implementation does not perform explicit input validation: from the test suite, passing `""` throws `InvalidOperationException` and passing `null` throws `NullReferenceException`. Perform input checks before calling the library when strict validation behaviour is required.
 
-## Build and Test
+## 📦 Installation
 
-From the repository root:
+[![Obtain it from NuGet](https://raw.githubusercontent.com/hmlendea/readme-assets/master/badges/stores/nuget.png)](https://nuget.org/packages/SteamGuard.TOTP)
+
+[![Obtain it from GitHub](https://raw.githubusercontent.com/hmlendea/readme-assets/master/badges/stores/github.png)](https://github.com/hmlendea/steamguard.totp/releases)
+
+### Package Manager Installation
 
 ```bash
+dotnet add package SteamGuard.TOTP
+```
+
+Or, via the `Package Manager Console`:
+```powershell
+Install-Package SteamGuard.TOTP
+```
+
+## 🧩 Compatibility
+
+| Component | Supported Versions | Notes |
+|-----------|--------------------|-------|
+| .NET | `net10.0` | The library targets `net10.0`. |
+
+## 🛡️ Privacy and Data
+
+SteamGuard.TOTP is a local computation library that performs no network access, telemetry, or persistent storage.
+
+For the detailed description of how the application handles privacy and personal data, see the [Privacy Statement](./PRIVACY.md).
+
+## 🛠️ Development
+
+### Requirements
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+
+### Setup
+
+Clone the repository and restore the dependencies from the repository root:
+
+```bash
+git clone https://github.com/hmlendea/steamguard.totp.git
+cd steamguard.totp
 dotnet restore
+```
+
+### Build
+
+```bash
 dotnet build
+```
+
+### Test
+
+```bash
 dotnet test
 ```
 
-## Contributing
+### Continuous Integration
 
-Contributions are welcome.
+The `.github/workflows/dotnet.yml` workflow restores, builds, and tests the solution on pushes and pull requests to `master`. Reproduce it locally with `dotnet restore`, `dotnet build`, and `dotnet test`.
 
-When contributing:
+## ⚙️ GitHub Actions
 
-- keep the project cross-platform
-- preserve the existing public API unless a breaking change is intentional
-- keep changes focused and consistent with the current coding style
-- update documentation when behavior changes
+| Workflow | Purpose | What it does |
+|----------|---------|--------------|
+| [ .NET ](https://github.com/hmlendea/steamguard.totp/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores, builds, and tests the solution on pushes and pull requests to `master`. |
+| [ GitHub Release ](https://github.com/hmlendea/steamguard.totp/blob/master/.github/workflows/github-release.yml) | Release publication | Packs the NuGet package when a release is published, uploads it to the GitHub Release, and appends its SHA256 checksum to the release notes. |
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution guidelines.
+## 🗂️ Project Structure
+
+### Projects and Packages
+
+| Project | Type | Purpose |
+|---------|------|---------|
+| `SteamGuard.TOTP` | Class library | Generates Steam Guard codes from a Base32 shared secret. |
+| `SteamGuard.TOTP.UnitTests` | Test project | Unit tests for code generation and input behaviour. |
+| `SteamGuard.TOTP.ArchitectureTests` | Test project | Architecture and fitness tests for dependency, naming, and convention rules. |
+
+### Directories
+
+| Directory | Purpose |
+|-----------|---------|
+| `SteamGuard.TOTP/` | Main library project. |
+| `SteamGuard.TOTP.UnitTests/` | Unit test project. |
+| `SteamGuard.TOTP.ArchitectureTests/` | Architecture and fitness test project. |
+| `docs/` | Extended documentation. |
+
+## 🏗️ Architecture
+
+SteamGuard.TOTP is a single-assembly .NET library whose public surface is defined by two interfaces, with a concrete code generator and a swappable time-step provider behind them.
+
+See the [Architecture Documentation](./ARCHITECTURE.md) for the system context, principal components, runtime processes, ownership boundaries, dependencies, constraints, and extension points.
+
+## 📚 Documentation
+
+| Resource | Description |
+|----------|-------------|
+| [docs/](./docs/INDEX.md) | Extended documentation, including API reference, behaviour, and flows. |
+
+## 🤝 Contributing
+
+You are welcome to submit any suggestion, feedback, or modification to this project.
+
+When doing so, please:
+- Maintain cross-platform compatibility
+- Preserve the existing public contract unless a breaking change is intentional
+- Submit focused pull requests that conform to the existing code style
+- Maintain your branch synchronised with `master`
+- Revise the documentation when functionality changes
+- Properly test all modifications, including edge cases and error conditions
+- Include tests for additional or modified functionality
+- Raise a new [issue](https://github.com/hmlendea/steamguard.totp/issues) for problems or suggestions
+
+See the [Contributing Guidelines](./CONTRIBUTING.md) for details on how to report issues, suggest enhancements, and submit changes.
 
 ## 📜 Code of Conduct
 
 See the [Code of Conduct](./CODE_OF_CONDUCT.md) for the standards of conduct expected in all project spaces.
 
-## Related Projects
+## 🔗 Related Projects
 
-- [steam-totp](https://github.com/hmlendea/steam-totp): CLI app for generating Steam Guard codes.
-- [steamguard.totp](https://github.com/hmlendea/steamguard.totp): This NuGet library.
+- [steam-totp](https://github.com/hmlendea/steam-totp): Command-line application for generating Steam Guard codes.
 
-## Privacy
+## 🔒 Security
 
-SteamGuard.TOTP is a local computation library with no network access, telemetry, or persistent storage. See [PRIVACY.md](./PRIVACY.md) for details.
+SteamGuard.TOTP is a local computation library with no network access, telemetry, or persistent storage.
 
-## Security
+For information on reporting security vulnerabilities, see the [Security Policy](./SECURITY.md).
 
-See [SECURITY.md](./SECURITY.md) for the security policy, supported versions, and vulnerability reporting process.
+## 💬 Support
 
-## Architecture
+For support, please [open an issue](https://github.com/hmlendea/steamguard.totp/issues).
 
-See [ARCHITECTURE.md](./ARCHITECTURE.md) for the library architecture, components, runtime flow, and design constraints.
+## 💝 Project Engagement
 
-## License
+Discovered a problem with SteamGuard.TOTP or have a suggestion for it? [Open an issue](https://github.com/hmlendea/steamguard.totp/issues)!
 
-Licensed under the GNU General Public License v3.0 or later.
-See [LICENSE](./LICENSE) for details.
+If you find this project useful, consider [funding it](https://hmlendea.go.ro/fund.html) or starring ⭐️ it on GitHub!
+
+[![Donate](https://raw.githubusercontent.com/hmlendea/readme-assets/master/donate_generic.png)](https://hmlendea.go.ro/fund.html)
+
+## 📄 License
+
+This project is being distributed under the `GNU General Public License v3.0 or later`.
+See [LICENSE](./LICENSE) for additional information.

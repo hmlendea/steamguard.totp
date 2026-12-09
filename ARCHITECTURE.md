@@ -233,7 +233,7 @@ dotnet test --verbosity normal
 | Architecture tests | `SteamGuard.TOTP.ArchitectureTests/` |
 | Build configuration | `SteamGuard.TOTP/SteamGuard.TOTP.csproj`, `SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj`, `SteamGuard.TOTP.ArchitectureTests/SteamGuard.TOTP.ArchitectureTests.csproj` |
 | Solution | `SteamGuard.TOTP.slnx` |
-| CI/CD | `.github/workflows/dotnet.yml` |
+| CI/CD | `.github/workflows/dotnet.yml`, `.github/workflows/github-release.yml` |
 
 ## 📚 Related Documentation
 
