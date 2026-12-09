@@ -6,7 +6,8 @@
 steamguard.totp/
 ├── .github/
 │   └── workflows/
-│       └── dotnet.yml              # CI/CD pipeline
+│       ├── dotnet.yml              # CI build and test pipeline
+│       └── github-release.yml      # Release package publication
 ├── docs/                           # Documentation (this directory)
 │   ├── api-reference/
 │   ├── behaviour/
@@ -136,5 +137,11 @@ steamguard.totp/
 `.github/workflows/dotnet.yml`:
 - Triggers: push to `master`, PR to `master`
 - Jobs: Restore → Build → Test
+- Runner: `ubuntu-latest`
+- .NET version: `10.0.x`
+
+`.github/workflows/github-release.yml`:
+- Triggers: published GitHub Release
+- Jobs: Pack → Upload package → Append checksum to release notes
 - Runner: `ubuntu-latest`
 - .NET version: `10.0.x`
