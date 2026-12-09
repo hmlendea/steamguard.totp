@@ -161,6 +161,7 @@ The `.github/workflows/dotnet.yml` workflow restores, builds, and tests the solu
 |---------|------|---------|
 | `SteamGuard.TOTP` | Class library | Generates Steam Guard codes from a Base32 shared secret. |
 | `SteamGuard.TOTP.UnitTests` | Test project | Unit tests for code generation and input behaviour. |
+| `SteamGuard.TOTP.IntegrationTests` | Test project | End-to-end scenario, edge-case, and reference-agreement tests. |
 | `SteamGuard.TOTP.ArchitectureTests` | Test project | Architecture and fitness tests for dependency, naming, and convention rules. |
 
 ### Directories
@@ -169,6 +170,7 @@ The `.github/workflows/dotnet.yml` workflow restores, builds, and tests the solu
 |-----------|---------|
 | `SteamGuard.TOTP/` | Main library project. |
 | `SteamGuard.TOTP.UnitTests/` | Unit test project. |
+| `SteamGuard.TOTP.IntegrationTests/` | Integration test project. |
 | `SteamGuard.TOTP.ArchitectureTests/` | Architecture and fitness test project. |
 | `docs/` | Extended documentation. |
 
