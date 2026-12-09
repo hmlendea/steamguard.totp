@@ -8,15 +8,15 @@ using SteamGuard.TOTP.UnitTests.Utils;
 
 namespace SteamGuard.TOTP.UnitTests
 {
-    public class StringExtensionsTests
+    public class SteamGuardTests
     {
-        Mock<ITimeStepProvider> timeStepProviderMock;
+        private Mock<ITimeStepProvider> timeStepProviderMock = new();
 
-        const string ValidTotpKey = "JBSWY3DPEHPK3PXP";
-        const long FixedTimeStep = 123456789L;
-        const string AllowedCharacters = "23456789BCDFGHJKMNPQRTVWXY";
+        private const string ValidTotpKey = "JBSWY3DPEHPK3PXP";
+        private const long FixedTimeStep = 123456789L;
+        private const string AllowedCharacters = "23456789BCDFGHJKMNPQRTVWXY";
 
-        SteamGuard steamGuard;
+        private SteamGuard steamGuard = new(new FixedTimeStepProvider(FixedTimeStep));
 
         [SetUp]
         public void SetUp()
@@ -80,13 +80,15 @@ namespace SteamGuard.TOTP.UnitTests
 
         [Test]
         public void GenerateAuthenticationCode_WithNullKey_ThrowsNullReferenceException()
-            => Assert.Throws<NullReferenceException>(() => new SteamGuard(new FixedTimeStepProvider(FixedTimeStep)).GenerateAuthenticationCode(null));
+            => Assert.Throws<NullReferenceException>(() => new SteamGuard(new FixedTimeStepProvider(FixedTimeStep)).GenerateAuthenticationCode(null!));
 
         [Test]
         public void EncodeToBase32_ValidInput_ProducesExpectedLength()
         {
-            var method = typeof(SteamGuard).GetMethod("EncodeToBase32", BindingFlags.Static | BindingFlags.NonPublic);
-            byte[] result = (byte[])method.Invoke(null, [ValidTotpKey]);
+            MethodInfo? method = typeof(SteamGuard).GetMethod("EncodeToBase32", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(method, Is.Not.Null);
+
+            byte[] result = (byte[])method!.Invoke(null, [ValidTotpKey])!;
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Length > 0, Is.True);
@@ -95,8 +97,10 @@ namespace SteamGuard.TOTP.UnitTests
         [Test]
         public void GenerateCodeFromBinCode_ProducesCorrectLengthAndChars()
         {
-            var method = typeof(SteamGuard).GetMethod("GenerateCodeFromBinCode", BindingFlags.Static | BindingFlags.NonPublic);
-            string code = (string)method.Invoke(null, [123456789]);
+            MethodInfo? method = typeof(SteamGuard).GetMethod("GenerateCodeFromBinCode", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(method, Is.Not.Null);
+
+            string code = (string)method!.Invoke(null, [123456789])!;
 
             Assert.That(code.Length, Is.EqualTo(5));
             Assert.That(code.All(AllowedCharacters.Contains));

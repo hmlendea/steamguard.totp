@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>SteamGuard.TOTP.ArchitectureTests</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <ExcludeFromCodeCoverage>true</ExcludeFromCodeCoverage>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
+    <PackageReference Include="NUnit" Version="4.5.1" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.2.0" />
+    <PackageReference Include="TngTech.ArchUnitNET.NUnit" Version="0.13.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../SteamGuard.TOTP/SteamGuard.TOTP.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="../SteamGuard.TOTP/**/*.cs" Exclude="../SteamGuard.TOTP/bin/**/*.cs;../SteamGuard.TOTP/obj/**/*.cs">
+      <LogicalName>ProductionSources/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../SteamGuard.TOTP.UnitTests/**/*.cs" Exclude="../SteamGuard.TOTP.UnitTests/bin/**/*.cs;../SteamGuard.TOTP.UnitTests/obj/**/*.cs">
+      <LogicalName>UnitTestSources/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../SteamGuard.TOTP.slnx">
+      <LogicalName>ProjectFiles/SteamGuard.TOTP.slnx</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../SteamGuard.TOTP/SteamGuard.TOTP.csproj">
+      <LogicalName>ProjectFiles/SteamGuard.TOTP/SteamGuard.TOTP.csproj</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj">
+      <LogicalName>ProjectFiles/SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SteamGuard.TOTP.ArchitectureTests.csproj">
+      <LogicalName>ProjectFiles/SteamGuard.TOTP.ArchitectureTests/SteamGuard.TOTP.ArchitectureTests.csproj</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

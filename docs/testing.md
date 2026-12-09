@@ -12,6 +12,21 @@ SteamGuard.TOTP.UnitTests/
 ├── SteamGuardTests.cs
 └── Utils/
     └── FixedTimeStepProvider.cs
+
+SteamGuard.TOTP.ArchitectureTests/
+├── SteamGuard.TOTP.ArchitectureTests.csproj
+├── ArchitectureResources.cs
+├── EmbeddedSources.cs
+├── ProductionArchitecture.cs
+├── CodingConventionTests.cs
+├── DependencyTests.cs
+├── InterfaceConventionTests.cs
+├── NamespaceAndUsingConventionTests.cs
+├── ProductionIsolationTests.cs
+├── ProjectConventionTests.cs
+├── PublicContractTests.cs
+├── SourceFileConventionTests.cs
+└── TestSourceConventionTests.cs
 ```
 
 ## Test Dependencies
@@ -22,6 +37,8 @@ SteamGuard.TOTP.UnitTests/
 | NUnit | 4.5.1 | Test framework |
 | NUnit3TestAdapter | 6.2.0 | VS Test integration |
 | Moq | 4.20.72 | Mocking |
+| TngTech.ArchUnitNET.NUnit | 0.13.5 | Compiled dependency rules |
+| Microsoft.CodeAnalysis.CSharp | 5.12.0 | Roslyn source and syntax analysis |
 
 ## Running Tests
 
@@ -29,7 +46,7 @@ SteamGuard.TOTP.UnitTests/
 
 ```bash
 # From solution root
-dotnet test SteamGuard.TOTP.sln --configuration Release
+dotnet test SteamGuard.TOTP.slnx --configuration Release
 
 # From test project
 dotnet test SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj --configuration Release
@@ -169,6 +186,28 @@ public void GenerateAuthenticationCode_UsesInjectedTimeStep()
 }
 ```
 
+## Architecture and Fitness Tests
+
+The `SteamGuard.TOTP.ArchitectureTests` project enforces the documented architecture and project conventions. It loads the production assembly explicitly through ArchUnitNET and analyses the embedded production and unit-test sources with Roslyn.
+
+| Fixture | Enforces |
+|---------|----------|
+| `DependencyTests` | Dependency direction, abstraction boundaries, acyclic direction, forbidden framework references |
+| `PublicContractTests` | Public API surface and documented signatures |
+| `ProductionIsolationTests` | Absence of test dependencies and `InternalsVisibleTo` |
+| `ProjectConventionTests` | Target framework, nullable, language version, package ordering, solution shape |
+| `SourceFileConventionTests` | One declared type per file and case-sensitive filename matching |
+| `NamespaceAndUsingConventionTests` | Block namespaces, folder correspondence, using placement and ordering |
+| `InterfaceConventionTests` | Interface naming, accessibility, and colocated contracts |
+| `CodingConventionTests` | Forbidden syntax, explicit accessibility, braces, and parameter limits |
+| `TestSourceConventionTests` | Fixture naming, assertions, and restricted non-public reflection |
+
+Run the architecture tests together with the unit tests, or target the project directly:
+
+```bash
+dotnet test SteamGuard.TOTP.ArchitectureTests/SteamGuard.TOTP.ArchitectureTests.csproj --configuration Release
+```
+
 ## Test Coverage
 
 ### Current Coverage
@@ -196,7 +235,7 @@ public void GenerateAuthenticationCode_UsesInjectedTimeStep()
 ```yaml
 # .github/workflows/dotnet.yml
 - name: Test
-  run: dotnet test SteamGuard.TOTP.sln --configuration Release --no-build --logger "trx"
+  run: dotnet test SteamGuard.TOTP.slnx --configuration Release --no-build --logger "trx"
 ```
 
 ### Quality Gates
