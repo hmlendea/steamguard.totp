@@ -353,7 +353,7 @@ jobs:
         dotnet-version: '10.0.x'
     
     - name: Build
-      run: dotnet build SteamGuard.TOTP.sln -c Release
+      run: dotnet build SteamGuard.TOTP.slnx -c Release
     
     - name: Generate Code
       run: |
@@ -376,14 +376,14 @@ build:
   stage: build
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
-    - dotnet restore SteamGuard.TOTP.sln
-    - dotnet build SteamGuard.TOTP.sln -c Release
+    - dotnet restore SteamGuard.TOTP.slnx
+    - dotnet build SteamGuard.TOTP.slnx -c Release
 
 test:
   stage: test
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
-    - dotnet test SteamGuard.TOTP.sln -c Release --no-build
+    - dotnet test SteamGuard.TOTP.slnx -c Release --no-build
 
 deploy:
   stage: deploy

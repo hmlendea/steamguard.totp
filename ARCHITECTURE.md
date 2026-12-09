@@ -155,6 +155,7 @@ The principal dependency rules are:
 | `NuciExtensions` (5.3.1) | Provides `DateTimeExtensions.GetElapsedUnixTime` for Unix time calculation | `TimeStepProvider` | Compile-time only; no runtime network calls; version pinned in csproj |
 | `System.Security.Cryptography` (BCL) | Provides `HMACSHA1` for TOTP HMAC computation | `SteamGuard.ComputeTotp` | Part of .NET runtime; no separate versioning |
 | `Microsoft.NET.Test.Sdk`, `NUnit`, `Moq`, `NUnit3TestAdapter` | Test framework and mocking | `SteamGuard.TOTP.UnitTests` project | Test-only; not included in NuGet package |
+| `TngTech.ArchUnitNET.NUnit`, `Microsoft.CodeAnalysis.CSharp` | Compiled dependency rules and Roslyn source analysis | `SteamGuard.TOTP.ArchitectureTests` project | Test-only; not included in NuGet package |
 
 ## 🚀 Deployment and Operations
 
@@ -184,6 +185,12 @@ The test project `SteamGuard.TOTP.UnitTests` verifies:
 - Code length and character set compliance
 - Deterministic output via `FixedTimeStepProvider` test double
 - Edge cases: empty string throws `InvalidOperationException`, null throws `NullReferenceException`
+
+The test project `SteamGuard.TOTP.ArchitectureTests` enforces the documented architecture and project conventions:
+- Public API surface, interface implementations, and documented signatures
+- Dependency direction, absence of cycles, and isolation from test, web, and persistence frameworks
+- Project, package, solution, namespace, interface, source-file, and coding conventions
+- Absence of `InternalsVisibleTo`, nested types, top-level statements, and non-public reflection outside documented legacy exceptions
 
 Execute the principal automated verification with:
 
@@ -223,8 +230,9 @@ dotnet test --verbosity normal
 | Core implementation | `SteamGuard.TOTP/SteamGuard.cs`, `SteamGuard.TOTP/TimeStepProvider.cs` |
 | Test utilities | `SteamGuard.TOTP.UnitTests/Utils/FixedTimeStepProvider.cs` |
 | Tests | `SteamGuard.TOTP.UnitTests/SteamGuardTests.cs` |
-| Build configuration | `SteamGuard.TOTP/SteamGuard.TOTP.csproj`, `SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj` |
-| Solution | `SteamGuard.TOTP.sln` |
+| Architecture tests | `SteamGuard.TOTP.ArchitectureTests/` |
+| Build configuration | `SteamGuard.TOTP/SteamGuard.TOTP.csproj`, `SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj`, `SteamGuard.TOTP.ArchitectureTests/SteamGuard.TOTP.ArchitectureTests.csproj` |
+| Solution | `SteamGuard.TOTP.slnx` |
 | CI/CD | `.github/workflows/dotnet.yml` |
 
 ## 📚 Related Documentation

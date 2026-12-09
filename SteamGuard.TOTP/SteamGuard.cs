@@ -7,11 +7,11 @@ namespace SteamGuard.TOTP
 {
     public sealed class SteamGuard : ISteamGuard
     {
-        static readonly int CodeLength = 5;
-        static readonly string AllowedTotpKeyCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-        static readonly string AuthenticationCodeAlphabet = "23456789BCDFGHJKMNPQRTVWXY";
+        private const int CodeLength = 5;
+        private const string AllowedTotpKeyCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+        private const string AuthenticationCodeAlphabet = "23456789BCDFGHJKMNPQRTVWXY";
 
-        readonly ITimeStepProvider timeStepProvider;
+        private readonly ITimeStepProvider timeStepProvider;
 
         public SteamGuard()
             : this(new TimeStepProvider())
@@ -32,15 +32,14 @@ namespace SteamGuard.TOTP
             return GenerateCodeFromBinCode(binCode);
         }
 
-        int ComputeTotp(HashAlgorithm algorithm)
+        private int ComputeTotp(HashAlgorithm algorithm)
         {
             long currentTimeStep = timeStepProvider.GetCurrentTimeStep();
-            var bytes = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((long)currentTimeStep));
-            var hmac = algorithm.ComputeHash(bytes);
+            byte[] bytes = BitConverter.GetBytes(IPAddress.HostToNetworkOrder(currentTimeStep));
+            byte[] hmac = algorithm.ComputeHash(bytes);
             byte offset = (byte)(hmac[19] & 15);
 
             int binCode =
-
                 ((hmac[offset] & 127) << 24) |
                 ((hmac[offset + 1] & 255) << 16) |
                 ((hmac[offset + 2] & 255) << 8) |
@@ -49,7 +48,7 @@ namespace SteamGuard.TOTP
             return binCode;
         }
 
-        static string GenerateCodeFromBinCode(int binCode)
+        private static string GenerateCodeFromBinCode(int binCode)
         {
             string code = string.Empty;
 
@@ -62,7 +61,7 @@ namespace SteamGuard.TOTP
             return code;
         }
 
-        static byte[] EncodeToBase32(string source)
+        private static byte[] EncodeToBase32(string source)
         {
             string bits = source
                 .ToUpper()

@@ -3,6 +3,10 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>SteamGuard.TOTP</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>true</IsPackable>
     <Version>1.1.1</Version>
     <Description>Library for generating Steam Guard authentication codes from a Steam shared secret (Base32 TOTP key).</Description>
     <Authors>Horațiu Mlendea</Authors>

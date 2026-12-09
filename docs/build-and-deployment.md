@@ -30,7 +30,7 @@ git --version
 
 ```bash
 # Restore all projects
-dotnet restore SteamGuard.TOTP.sln
+dotnet restore SteamGuard.TOTP.slnx
 
 # Or restore specific project
 dotnet restore SteamGuard.TOTP/SteamGuard.TOTP.csproj
@@ -40,7 +40,7 @@ dotnet restore SteamGuard.TOTP/SteamGuard.TOTP.csproj
 
 ```bash
 # Build all configurations
-dotnet build SteamGuard.TOTP.sln --configuration Release
+dotnet build SteamGuard.TOTP.slnx --configuration Release
 
 # Build specific project
 dotnet build SteamGuard.TOTP/SteamGuard.TOTP.csproj --configuration Release --no-restore
@@ -62,13 +62,13 @@ SteamGuard.TOTP/bin/Release/net10.0/
 
 ```bash
 # Run tests with default settings
-dotnet test SteamGuard.TOTP.sln --configuration Release --no-build
+dotnet test SteamGuard.TOTP.slnx --configuration Release --no-build
 
 # Run with detailed output
-dotnet test SteamGuard.TOTP.sln --configuration Release --no-build --logger "console;verbosity=detailed"
+dotnet test SteamGuard.TOTP.slnx --configuration Release --no-build --logger "console;verbosity=detailed"
 
 # Run with TRX output
-dotnet test SteamGuard.TOTP.sln --configuration Release --no-build --logger "trx;LogFileName=test_results.trx"
+dotnet test SteamGuard.TOTP.slnx --configuration Release --no-build --logger "trx;LogFileName=test_results.trx"
 ```
 
 ### Run Specific Tests
@@ -224,13 +224,13 @@ jobs:
         dotnet-version: '10.0.x'
     
     - name: Restore
-      run: dotnet restore SteamGuard.TOTP.sln
+      run: dotnet restore SteamGuard.TOTP.slnx
     
     - name: Build
-      run: dotnet build SteamGuard.TOTP.sln --configuration Release --no-restore
+      run: dotnet build SteamGuard.TOTP.slnx --configuration Release --no-restore
     
     - name: Test
-      run: dotnet test SteamGuard.TOTP.sln --configuration Release --no-build --logger "trx"
+      run: dotnet test SteamGuard.TOTP.slnx --configuration Release --no-build --logger "trx"
     
     - name: Pack
       run: dotnet pack SteamGuard.TOTP/SteamGuard.TOTP.csproj --configuration Release --no-build --output ./nupkg
@@ -264,13 +264,13 @@ jobs:
         dotnet-version: '10.0.x'
     
     - name: Restore
-      run: dotnet restore SteamGuard.TOTP.sln
+      run: dotnet restore SteamGuard.TOTP.slnx
     
     - name: Build
-      run: dotnet build SteamGuard.TOTP.sln --configuration Release --no-restore
+      run: dotnet build SteamGuard.TOTP.slnx --configuration Release --no-restore
     
     - name: Test
-      run: dotnet test SteamGuard.TOTP.sln --configuration Release --no-build
+      run: dotnet test SteamGuard.TOTP.slnx --configuration Release --no-build
     
     - name: Pack
       run: dotnet pack SteamGuard.TOTP/SteamGuard.TOTP.csproj --configuration Release --no-build --output ./nupkg
