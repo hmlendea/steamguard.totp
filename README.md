@@ -125,6 +125,10 @@ When contributing:
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution guidelines.
 
+## 📜 Code of Conduct
+
+See the [Code of Conduct](./CODE_OF_CONDUCT.md) for the standards of conduct expected in all project spaces.
+
 ## Related Projects
 
 - [steam-totp](https://github.com/hmlendea/steam-totp): CLI app for generating Steam Guard codes.

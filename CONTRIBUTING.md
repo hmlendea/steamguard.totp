@@ -86,9 +86,9 @@ dotnet test --verbosity normal
 - Follow the documentation style guide.
 - Preview changes locally if possible.
 
-## 📋 Code of Conduct
+## 📜 Code of Conduct
 
-This project follows the [Code of Conduct](https://github.com/hmlendea/steamguard.totp/blob/main/CODE_OF_CONDUCT.md) (if available).
+This project follows the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 ## 🔒 Security
 
