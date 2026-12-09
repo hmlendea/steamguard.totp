@@ -11,15 +11,6 @@ namespace SteamGuard.TOTP.ArchitectureTests
     [TestFixture]
     public sealed class TestSourceConventionTests
     {
-        // Scoped exception: two legacy unit tests reflect over private helpers. The architecture
-        // rule requires unit tests not to exercise non-public code directly, so these methods are
-        // the only permitted occurrences until they are replaced by behavioural coverage.
-        private static readonly string[] LegacyNonPublicReflectionTests =
-        [
-            "EncodeToBase32_ValidInput_ProducesExpectedLength",
-            "GenerateCodeFromBinCode_ProducesCorrectLengthAndChars"
-        ];
-
         [Test]
         public void GivenUnitTestSources_WhenChecked_ThenFixturesAndTestsAreDeclared()
         {
@@ -53,7 +44,7 @@ namespace SteamGuard.TOTP.ArchitectureTests
         }
 
         [Test]
-        public void GivenUnitTestSources_WhenChecked_ThenNonPublicReflectionIsRestrictedToDocumentedLegacyTests()
+        public void GivenUnitTestSources_WhenChecked_ThenNonPublicMembersAreNeverReflectedOver()
         {
             foreach (string source in EmbeddedSources.UnitTestSources)
             {
@@ -62,16 +53,11 @@ namespace SteamGuard.TOTP.ArchitectureTests
                 {
                     bool usesNonPublicReflection = method.DescendantNodes()
                         .OfType<InvocationExpressionSyntax>()
-                        .Any(invocation => IsNonPublicReflection(invocation));
-
-                    if (!usesNonPublicReflection)
-                    {
-                        continue;
-                    }
+                        .Any(IsNonPublicReflection);
 
                     Assert.That(
-                        LegacyNonPublicReflectionTests,
-                        Has.Member(method.Identifier.ValueText),
+                        usesNonPublicReflection,
+                        Is.False,
                         $"{source}: {method.Identifier.ValueText} must not reflect over non-public members.");
                 }
             }

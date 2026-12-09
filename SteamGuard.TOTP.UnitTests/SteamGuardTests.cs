@@ -1,6 +1,6 @@
 using System;
 using System.Linq;
-using System.Reflection;
+
 using Moq;
 using NUnit.Framework;
 
@@ -8,106 +8,95 @@ using SteamGuard.TOTP.UnitTests.Utils;
 
 namespace SteamGuard.TOTP.UnitTests
 {
-    public class SteamGuardTests
+    public sealed class SteamGuardTests
     {
-        private Mock<ITimeStepProvider> timeStepProviderMock = new();
-
         private const string ValidTotpKey = "JBSWY3DPEHPK3PXP";
+        private const string AuthenticationCodeAlphabet = "23456789BCDFGHJKMNPQRTVWXY";
         private const long FixedTimeStep = 123456789L;
-        private const string AllowedCharacters = "23456789BCDFGHJKMNPQRTVWXY";
 
+        private Mock<ITimeStepProvider> timeStepProviderMock = new();
         private SteamGuard steamGuard = new(new FixedTimeStepProvider(FixedTimeStep));
 
         [SetUp]
         public void SetUp()
         {
             timeStepProviderMock = new Mock<ITimeStepProvider>();
-
             steamGuard = new SteamGuard(timeStepProviderMock.Object);
         }
 
         [Test]
         [TestCase("DPNAMYILQFCAOTVS32XGGV3DSX5JYSP3", 613, "D57RM")]
-        [TestCase("E4VVBJK7RU43Q2V1VSZC14BXMMH3ZLPB", 1, "P8JF7")]
-        [TestCase("E4VVBJK7RU43Q2V1VSZC14BXMMH3ZLPB", 3, "58XVX")]
-        [TestCase("E4VVBJK7RU43Q2V1VSZC14BXMMH3ZLPB", 54600835, "W32KJ")]
+        [TestCase("JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP", 1, "WD6N6")]
+        [TestCase("JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP", 3, "HKDC9")]
+        [TestCase("KRSXG5DSN5XA2Z3PNVQW2YLQ", 1, "CB8F9")]
+        [TestCase("KRSXG5DSN5XA2Z3PNVQW2YLQ", 54600835, "GG48P")]
+        [TestCase("MZXW6YTBOJQXE2LTEQ", 3, "NCR8F")]
         [TestCase("SQUTXBT56XIDXZ63UBVVMK3ORG4ZDRCF", 873, "W28WD")]
-        [TestCase("TY1YEH2Y21OCUAEIJ47AV8E068W8HUEM", 1, "XQ4CH")]
-        [TestCase("TY1YEH2Y21OCUAEIJ47AV8E068W8HUEM", 3, "58RH6")]
-        [TestCase("TY1YEH2Y21OCUAEIJ47AV8E068W8HUEM", 54600835, "7WWPY")]
         public void GivenSteamGuard_WhenGeneratingAnAuthenticationCode_ThenTheCorrectCodeIsReturned(string totpKey, long timeStep, string expectedCode)
         {
             timeStepProviderMock
-                .Setup(x => x.GetCurrentTimeStep())
+                .Setup(provider => provider.GetCurrentTimeStep())
                 .Returns(timeStep);
 
             Assert.That(steamGuard.GenerateAuthenticationCode(totpKey), Is.EqualTo(expectedCode));
         }
 
         [Test]
-        public void GenerateAuthenticationCode_ReturnsCodeOfCorrectLength()
-        {
-            SteamGuard sg = new(new FixedTimeStepProvider(FixedTimeStep));
-            string code = sg.GenerateAuthenticationCode(ValidTotpKey);
+        public void GivenValidTotpKey_WhenGeneratingAnAuthenticationCode_ThenTheCodeHasTheExpectedLength()
+            => Assert.That(
+                CreateSteamGuard().GenerateAuthenticationCode(ValidTotpKey),
+                Has.Length.EqualTo(5));
 
-            Assert.That(code.Length, Is.EqualTo(5));
+        [Test]
+        public void GivenValidTotpKey_WhenGeneratingAnAuthenticationCode_ThenOnlySteamAlphabetCharactersAreUsed()
+            => Assert.That(
+                CreateSteamGuard().GenerateAuthenticationCode(ValidTotpKey).All(AuthenticationCodeAlphabet.Contains));
+
+        [Test]
+        public void GivenDifferentTimeSteps_WhenGeneratingAuthenticationCodes_ThenTheCodesDiffer()
+        {
+            string currentCode = CreateSteamGuard(FixedTimeStep).GenerateAuthenticationCode(ValidTotpKey);
+            string nextCode = CreateSteamGuard(FixedTimeStep + 1).GenerateAuthenticationCode(ValidTotpKey);
+
+            Assert.That(currentCode, Is.Not.EqualTo(nextCode));
         }
 
         [Test]
-        public void GenerateAuthenticationCode_UsesAllowedCharacters()
-        {
-            SteamGuard sg = new(new FixedTimeStepProvider(FixedTimeStep));
-            string code = sg.GenerateAuthenticationCode(ValidTotpKey);
-
-            Assert.That(code.All(AllowedCharacters.Contains));
-        }
+        public void GivenLowercaseTotpKey_WhenGeneratingAnAuthenticationCode_ThenTheUppercaseEquivalentIsUsed()
+            => Assert.That(
+                CreateSteamGuard(FixedTimeStep).GenerateAuthenticationCode(ValidTotpKey.ToLowerInvariant()),
+                Is.EqualTo(CreateSteamGuard(FixedTimeStep).GenerateAuthenticationCode(ValidTotpKey)));
 
         [Test]
-        public void GenerateAuthenticationCode_WithDifferentTimeSteps_ProducesDifferentCodes()
-        {
-            SteamGuard sg1 = new(new FixedTimeStepProvider(FixedTimeStep));
-            SteamGuard sg2 = new(new FixedTimeStepProvider(FixedTimeStep + 1));
-
-            string code1 = sg1.GenerateAuthenticationCode(ValidTotpKey);
-            string code2 = sg2.GenerateAuthenticationCode(ValidTotpKey);
-
-            Assert.That(code1, Is.Not.EqualTo(code2));
-        }
+        [TestCase("")]
+        [TestCase("   ")]
+        public void GivenABlankTotpKey_WhenGeneratingAnAuthenticationCode_ThenAnArgumentExceptionIsThrown(string totpKey)
+            => Assert.That(
+                () => CreateSteamGuard().GenerateAuthenticationCode(totpKey),
+                Throws.TypeOf<ArgumentException>());
 
         [Test]
-        public void GenerateAuthenticationCode_WithEmptyKey_ThrowsInvalidOperationException()
-            => Assert.Throws<InvalidOperationException>(() => new SteamGuard(new FixedTimeStepProvider(FixedTimeStep)).GenerateAuthenticationCode(""));
+        public void GivenANullTotpKey_WhenGeneratingAnAuthenticationCode_ThenAnArgumentNullExceptionIsThrown()
+            => Assert.That(
+                () => CreateSteamGuard().GenerateAuthenticationCode(null!),
+                Throws.TypeOf<ArgumentNullException>());
 
         [Test]
-        public void GenerateAuthenticationCode_WithNullKey_ThrowsNullReferenceException()
-            => Assert.Throws<NullReferenceException>(() => new SteamGuard(new FixedTimeStepProvider(FixedTimeStep)).GenerateAuthenticationCode(null!));
+        public void GivenAnInvalidTotpKey_WhenGeneratingAnAuthenticationCode_ThenABase32FormatExceptionIsThrown()
+            => Assert.That(
+                () => CreateSteamGuard().GenerateAuthenticationCode("NOT-BASE32!"),
+                Throws.TypeOf<FormatException>());
 
         [Test]
-        public void EncodeToBase32_ValidInput_ProducesExpectedLength()
-        {
-            MethodInfo? method = typeof(SteamGuard).GetMethod("EncodeToBase32", BindingFlags.Static | BindingFlags.NonPublic);
-            Assert.That(method, Is.Not.Null);
+        public void GivenTheDefaultConstructor_WhenGeneratingAnAuthenticationCode_ThenACodeIsReturned()
+            => Assert.That(
+                new SteamGuard().GenerateAuthenticationCode(ValidTotpKey),
+                Has.Length.EqualTo(5));
 
-            byte[] result = (byte[])method!.Invoke(null, [ValidTotpKey])!;
+        private static SteamGuard CreateSteamGuard()
+            => CreateSteamGuard(FixedTimeStep);
 
-            Assert.That(result, Is.Not.Null);
-            Assert.That(result.Length > 0, Is.True);
-        }
-
-        [Test]
-        public void GenerateCodeFromBinCode_ProducesCorrectLengthAndChars()
-        {
-            MethodInfo? method = typeof(SteamGuard).GetMethod("GenerateCodeFromBinCode", BindingFlags.Static | BindingFlags.NonPublic);
-            Assert.That(method, Is.Not.Null);
-
-            string code = (string)method!.Invoke(null, [123456789])!;
-
-            Assert.That(code.Length, Is.EqualTo(5));
-            Assert.That(code.All(AllowedCharacters.Contains));
-        }
-
-        [Test]
-        public void DefaultConstructor_UsesDefaultTimeStepProvider()
-            => Assert.That(new SteamGuard(), Is.Not.Null);
+        private static SteamGuard CreateSteamGuard(long timeStep)
+            => new(new FixedTimeStepProvider(timeStep));
     }
 }
