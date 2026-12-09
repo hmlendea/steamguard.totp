@@ -13,11 +13,13 @@ namespace SteamGuard.TOTP.ArchitectureTests
         private const string ProductionProjectPath = "SteamGuard.TOTP/SteamGuard.TOTP.csproj";
         private const string UnitTestProjectPath = "SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj";
         private const string ArchitectureTestProjectPath = "SteamGuard.TOTP.ArchitectureTests/SteamGuard.TOTP.ArchitectureTests.csproj";
+        private const string IntegrationTestProjectPath = "SteamGuard.TOTP.IntegrationTests/SteamGuard.TOTP.IntegrationTests.csproj";
         private const string SolutionPath = "SteamGuard.TOTP.slnx";
 
         [TestCase(ProductionProjectPath, "true")]
         [TestCase(UnitTestProjectPath, "false")]
         [TestCase(ArchitectureTestProjectPath, "false")]
+        [TestCase(IntegrationTestProjectPath, "false")]
         public void GivenProjects_WhenRead_ThenRequiredPropertiesAreDeclared(string projectPath, string isPackable)
         {
             XDocument project = ReadProject(projectPath);
@@ -31,6 +33,7 @@ namespace SteamGuard.TOTP.ArchitectureTests
 
         [TestCase(UnitTestProjectPath)]
         [TestCase(ArchitectureTestProjectPath)]
+        [TestCase(IntegrationTestProjectPath)]
         public void GivenTestProjects_WhenRead_ThenTestFlagsAreDeclared(string projectPath)
         {
             XDocument project = ReadProject(projectPath);
@@ -80,6 +83,7 @@ namespace SteamGuard.TOTP.ArchitectureTests
                 {
                     "SteamGuard.TOTP/SteamGuard.TOTP.csproj",
                     "SteamGuard.TOTP.ArchitectureTests/SteamGuard.TOTP.ArchitectureTests.csproj",
+                    "SteamGuard.TOTP.IntegrationTests/SteamGuard.TOTP.IntegrationTests.csproj",
                     "SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj"
                 }),
                 "Projects must be ordered as main project, source projects, then test projects.");

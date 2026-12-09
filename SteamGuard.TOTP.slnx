@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="SteamGuard.TOTP/SteamGuard.TOTP.csproj" />
   <Project Path="SteamGuard.TOTP.ArchitectureTests/SteamGuard.TOTP.ArchitectureTests.csproj" />
+  <Project Path="SteamGuard.TOTP.IntegrationTests/SteamGuard.TOTP.IntegrationTests.csproj" />
   <Project Path="SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj" />
 </Solution>

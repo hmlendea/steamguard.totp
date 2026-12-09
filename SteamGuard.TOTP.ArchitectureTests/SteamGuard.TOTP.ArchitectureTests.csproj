@@ -39,6 +39,9 @@
     <EmbeddedResource Include="../SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj">
       <LogicalName>ProjectFiles/SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="../SteamGuard.TOTP.IntegrationTests/SteamGuard.TOTP.IntegrationTests.csproj">
+      <LogicalName>ProjectFiles/SteamGuard.TOTP.IntegrationTests/SteamGuard.TOTP.IntegrationTests.csproj</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="SteamGuard.TOTP.ArchitectureTests.csproj">
       <LogicalName>ProjectFiles/SteamGuard.TOTP.ArchitectureTests/SteamGuard.TOTP.ArchitectureTests.csproj</LogicalName>
     </EmbeddedResource>

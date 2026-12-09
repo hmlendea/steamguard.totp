@@ -30,6 +30,30 @@ steamguard.totp/
 │   │   └── FixedTimeStepProvider.cs # Test double
 │   ├── bin/                        # Build output (gitignored)
 │   └── obj/                        # Build intermediates (gitignored)
+├── SteamGuard.TOTP.IntegrationTests/ # End-to-end scenario and edge-case tests
+│   ├── SteamGuard.TOTP.IntegrationTests.csproj
+│   ├── SteamGuardBulkLoadTests.cs
+│   ├── SteamGuardConstructionTests.cs
+│   ├── SteamGuardCultureTests.cs
+│   ├── SteamGuardEncodingTests.cs
+│   ├── SteamGuardInputValidationTests.cs
+│   ├── SteamGuardKnownVectorTests.cs
+│   ├── SteamGuardRandomisedAgreementTests.cs
+│   ├── SteamGuardReferenceAgreementTests.cs
+│   ├── SteamGuardScenarioTests.cs
+│   ├── SteamGuardStatelessnessTests.cs
+│   ├── SteamGuardTimeStepIntegrationTests.cs
+│   ├── ReferenceSteamCodeTests.cs
+│   ├── TimeSteps/
+│   │   ├── FixedTimeStepProvider.cs         # Test double
+│   │   ├── RecordingTimeStepProvider.cs     # Call-recording decorator
+│   │   ├── SequencedTimeStepProvider.cs     # Ordered value sequence
+│   │   ├── ThrowingTimeStepProvider.cs      # Failure injection
+│   │   ├── ReferenceSteamCode.cs            # Independent oracle
+│   │   ├── TimeStepProviderTests.cs
+│   │   └── TimeStepSequenceTests.cs
+│   ├── bin/                        # Build output (gitignored)
+│   └── obj/                        # Build intermediates (gitignored)
 ├── SteamGuard.TOTP.ArchitectureTests/ # Architecture and fitness tests
 │   ├── ArchitectureResources.cs    # Embedded source and project access
 │   ├── EmbeddedSources.cs          # Production and test source helpers

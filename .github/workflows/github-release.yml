@@ -15,9 +15,6 @@ jobs:
     env:
       NUGET_PACKAGE_NAME: SteamGuard.TOTP
 
-    permissions:
-      contents: write
-
     steps:
     - uses: actions/checkout@v7
       with:
