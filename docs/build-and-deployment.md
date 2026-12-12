@@ -30,7 +30,7 @@ git --version
 
 ```bash
 # Restore all projects
-dotnet restore SteamGuard.TOTP.sln
+dotnet restore SteamGuard.TOTP.slnx
 
 # Or restore specific project
 dotnet restore SteamGuard.TOTP/SteamGuard.TOTP.csproj
@@ -40,7 +40,7 @@ dotnet restore SteamGuard.TOTP/SteamGuard.TOTP.csproj
 
 ```bash
 # Build all configurations
-dotnet build SteamGuard.TOTP.sln --configuration Release
+dotnet build SteamGuard.TOTP.slnx --configuration Release
 
 # Build specific project
 dotnet build SteamGuard.TOTP/SteamGuard.TOTP.csproj --configuration Release --no-restore
@@ -62,13 +62,13 @@ SteamGuard.TOTP/bin/Release/net10.0/
 
 ```bash
 # Run tests with default settings
-dotnet test SteamGuard.TOTP.sln --configuration Release --no-build
+dotnet test SteamGuard.TOTP.slnx --configuration Release --no-build
 
 # Run with detailed output
-dotnet test SteamGuard.TOTP.sln --configuration Release --no-build --logger "console;verbosity=detailed"
+dotnet test SteamGuard.TOTP.slnx --configuration Release --no-build --logger "console;verbosity=detailed"
 
 # Run with TRX output
-dotnet test SteamGuard.TOTP.sln --configuration Release --no-build --logger "trx;LogFileName=test_results.trx"
+dotnet test SteamGuard.TOTP.slnx --configuration Release --no-build --logger "trx;LogFileName=test_results.trx"
 ```
 
 ### Run Specific Tests
@@ -224,13 +224,13 @@ jobs:
         dotnet-version: '10.0.x'
 
     - name: Restore
-      run: dotnet restore SteamGuard.TOTP.sln
+      run: dotnet restore SteamGuard.TOTP.slnx
 
     - name: Build
-      run: dotnet build SteamGuard.TOTP.sln --configuration Release --no-restore
+      run: dotnet build SteamGuard.TOTP.slnx --configuration Release --no-restore
 
     - name: Test
-      run: dotnet test SteamGuard.TOTP.sln --configuration Release --no-build --logger "trx"
+      run: dotnet test SteamGuard.TOTP.slnx --configuration Release --no-build --logger "trx"
 
     - name: Pack
       run: dotnet pack SteamGuard.TOTP/SteamGuard.TOTP.csproj --configuration Release --no-build --output ./nupkg
@@ -244,44 +244,51 @@ jobs:
 
 ### Release Workflow (`.github/workflows/github-release.yml`)
 
+The release workflow triggers when a GitHub Release is published, packs the NuGet package, uploads it to the release, and appends its SHA256 checksum to the release notes.
+
 ```yaml
 name: GitHub Release
 
 on:
-  push:
-    tags:
-      - 'v*'
+  release:
+    types: [ published ]
 
 jobs:
-  release:
+  pack:
+    name: Publish
     runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
+
+    permissions:
+      contents: write
+
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    - name: Determine the .NET version
+      id: dotnet
+      run: |
+        TARGET_FRAMEWORK="$(sed -n 's|.*<TargetFramework>\(.*\)</TargetFramework>.*|\1|p' SteamGuard.TOTP/SteamGuard.TOTP.csproj | head -n 1)"
+        DOTNET_VERSION="${TARGET_FRAMEWORK#net}"
+        echo "version=${DOTNET_VERSION}" >> "$GITHUB_OUTPUT"
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v5
       with:
-        dotnet-version: '10.0.x'
+        dotnet-version: ${{ steps.dotnet.outputs.version }}.x
 
-    - name: Restore
-      run: dotnet restore SteamGuard.TOTP.sln
+    - name: Extract the version from the GitHub tag
+      id: version
+      run: |
+        VERSION="${{ github.ref_name }}"
+        VERSION="${VERSION#v}"
+        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
-    - name: Build
-      run: dotnet build SteamGuard.TOTP.sln --configuration Release --no-restore
+    - name: Create the NuGet package
+      run: dotnet pack -c Release --output ./nupkg -p:Version=${{ steps.version.outputs.version }}
 
-    - name: Test
-      run: dotnet test SteamGuard.TOTP.sln --configuration Release --no-build
-
-    - name: Pack
-      run: dotnet pack SteamGuard.TOTP/SteamGuard.TOTP.csproj --configuration Release --no-build --output ./nupkg
-
-    - name: Create Release
-      uses: softprops/action-gh-release@v1
-      with:
-        files: ./nupkg/*.nupkg
-        generate_release_notes: true
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    - name: Upload the package to the GitHub Release
+      run: gh release upload "${{ github.event.release.tag_name }}" "./nupkg/SteamGuard.TOTP.${{ steps.version.outputs.version }}.nupkg" --clobber
 ```
 
 ## Deployment Targets
@@ -354,5 +361,6 @@ dotnet add reference ../SteamGuard.TOTP/SteamGuard.TOTP.csproj
 
 - [Repository Structure](repository-structure.md)
 - [Dependencies](dependencies.md)
-- [CI/CD Configuration](.github/workflows/dotnet.yml)
+- [CI Workflow](../.github/workflows/dotnet.yml)
+- [Release Workflow](../.github/workflows/github-release.yml)
 - [Contributing](../CONTRIBUTING.md)

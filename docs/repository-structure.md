@@ -6,7 +6,8 @@
 steamguard.totp/
 ├── .github/
 │   └── workflows/
-│       └── dotnet.yml              # CI/CD pipeline
+│       ├── dotnet.yml              # CI build and test pipeline
+│       └── github-release.yml      # Release package publication
 ├── docs/                           # Documentation (this directory)
 │   ├── api-reference/
 │   ├── behaviour/
@@ -29,7 +30,47 @@ steamguard.totp/
 │   │   └── FixedTimeStepProvider.cs # Test double
 │   ├── bin/                        # Build output (gitignored)
 │   └── obj/                        # Build intermediates (gitignored)
-├── SteamGuard.TOTP.sln             # Solution file
+├── SteamGuard.TOTP.IntegrationTests/ # End-to-end scenario and edge-case tests
+│   ├── SteamGuard.TOTP.IntegrationTests.csproj
+│   ├── SteamGuardBulkLoadTests.cs
+│   ├── SteamGuardConstructionTests.cs
+│   ├── SteamGuardCultureTests.cs
+│   ├── SteamGuardEncodingTests.cs
+│   ├── SteamGuardInputValidationTests.cs
+│   ├── SteamGuardKnownVectorTests.cs
+│   ├── SteamGuardRandomisedAgreementTests.cs
+│   ├── SteamGuardReferenceAgreementTests.cs
+│   ├── SteamGuardScenarioTests.cs
+│   ├── SteamGuardStatelessnessTests.cs
+│   ├── SteamGuardTimeStepIntegrationTests.cs
+│   ├── ReferenceSteamCodeTests.cs
+│   ├── TimeSteps/
+│   │   ├── FixedTimeStepProvider.cs         # Test double
+│   │   ├── RecordingTimeStepProvider.cs     # Call-recording decorator
+│   │   ├── SequencedTimeStepProvider.cs     # Ordered value sequence
+│   │   ├── ThrowingTimeStepProvider.cs      # Failure injection
+│   │   ├── ReferenceSteamCode.cs            # Independent oracle
+│   │   ├── TimeStepProviderTests.cs
+│   │   └── TimeStepSequenceTests.cs
+│   ├── bin/                        # Build output (gitignored)
+│   └── obj/                        # Build intermediates (gitignored)
+├── SteamGuard.TOTP.ArchitectureTests/ # Architecture and fitness tests
+│   ├── ArchitectureResources.cs    # Embedded source and project access
+│   ├── EmbeddedSources.cs          # Production and test source helpers
+│   ├── ProductionArchitecture.cs   # Loaded production assembly and model
+│   ├── CodingConventionTests.cs    # Coding and formatting conventions
+│   ├── DependencyTests.cs          # Dependency direction and isolation
+│   ├── InterfaceConventionTests.cs # Interface naming and implementation rules
+│   ├── NamespaceAndUsingConventionTests.cs # Namespace and using conventions
+│   ├── ProductionIsolationTests.cs # Test dependencies and InternalsVisibleTo
+│   ├── ProjectConventionTests.cs   # Project and solution conventions
+│   ├── PublicContractTests.cs      # Public API surface
+│   ├── SourceFileConventionTests.cs # One type per file and filename matching
+│   ├── TestSourceConventionTests.cs # Unit-test source conventions
+│   ├── SteamGuard.TOTP.ArchitectureTests.csproj
+│   ├── bin/                        # Build output (gitignored)
+│   └── obj/                        # Build intermediates (gitignored)
+├── SteamGuard.TOTP.slnx            # Solution file
 ├── ARCHITECTURE.md                 # Root architecture doc
 ├── CONTRIBUTING.md                 # Contribution guidelines
 ├── LICENSE                         # GPL-3.0-or-later
@@ -62,6 +103,23 @@ steamguard.totp/
 | `SteamGuard.TOTP.UnitTests.csproj` | Test project config, references |
 
 **Namespace:** `SteamGuard.TOTP.UnitTests`
+
+### SteamGuard.TOTP.ArchitectureTests (Tests)
+
+| File | Purpose |
+|------|---------|
+| `DependencyTests.cs` | ArchUnitNET dependency direction and forbidden-framework rules |
+| `PublicContractTests.cs` | Public API surface and documented signatures |
+| `ProductionIsolationTests.cs` | Test-dependency and `InternalsVisibleTo` isolation |
+| `ProjectConventionTests.cs` | Project, package, and solution conventions |
+| `SourceFileConventionTests.cs` | One type per file and filename matching |
+| `NamespaceAndUsingConventionTests.cs` | Namespace, folder, and using conventions |
+| `InterfaceConventionTests.cs` | Interface naming and colocated contracts |
+| `CodingConventionTests.cs` | Coding, accessibility, and parameter conventions |
+| `TestSourceConventionTests.cs` | Fixture naming, assertions, and reflection limits |
+| `ArchitectureResources.cs`, `EmbeddedSources.cs`, `ProductionArchitecture.cs` | Embedded source access and loaded architecture |
+
+**Namespace:** `SteamGuard.TOTP.ArchitectureTests`
 
 ## Project Configuration
 
@@ -103,5 +161,11 @@ steamguard.totp/
 `.github/workflows/dotnet.yml`:
 - Triggers: push to `master`, PR to `master`
 - Jobs: Restore → Build → Test
+- Runner: `ubuntu-latest`
+- .NET version: `10.0.x`
+
+`.github/workflows/github-release.yml`:
+- Triggers: published GitHub Release
+- Jobs: Pack → Upload package → Append checksum to release notes
 - Runner: `ubuntu-latest`
 - .NET version: `10.0.x`
