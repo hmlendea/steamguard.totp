@@ -8,6 +8,7 @@ This document outlines the security policy for the SteamGuard.TOTP library. It d
 - [Reporting a Vulnerability](#reporting-a-vulnerability)
 - [Scope](#scope)
 - [Disclosure Policy](#disclosure-policy)
+- [Automated Security Scanning](#automated-security-scanning)
 - [Safe Harbour](#safe-harbour)
 - [Recognition](#recognition)
 
@@ -32,6 +33,8 @@ To report a vulnerability:
 
 ## 📌 Scope
 
+The original maintainers are not responsible for changes, modifications, or security issues introduced by downstream forks.
+
 The subsequent report categories are in scope for this repository:
 - Security vulnerabilities in the SteamGuard.TOTP library source code
 - Security vulnerabilities in the SteamGuard.TOTP NuGet package
@@ -49,9 +52,17 @@ This project follows coordinated disclosure:
 3. Public disclosure is published after a fix, mitigation, or agreed risk decision is available.
 4. Credit is attributed in accordance with reporter preference and project policy.
 
+## 🔍 Automated Security Scanning
+
+This repository runs automated security scans on pushes and pull requests to `master`, and on a weekly schedule. The scan includes:
+- **Vulnerable dependency packages** NuGet packages are checked, including transitive dependencies, against the GitHub Advisory Database.
+- **C# source code** CodeQL analyses the library source for security weaknesses and publishes the results as code-scanning alerts.
+
+Results are published to the [Security](https://github.com/hmlendea/steamguard.totp/security) tab and the [Actions](https://github.com/hmlendea/steamguard.totp/actions/workflows/security.yml) workflow page.
+
 ## 🧾 Safe Harbour
 
-If your research is conducted in good faith, confined to authorised scope, and disclosed responsibly, the maintainers will not pursue action for policy-compliant activity.
+If your investigation is conducted in good faith, confined to authorised scope, and disclosed responsibly, the maintainers will not pursue action for policy-compliant activity.
 
 ## 🙏 Recognition
 
