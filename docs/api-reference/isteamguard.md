@@ -2,7 +2,7 @@
 
 **Namespace:** `SteamGuard.TOTP`
 **Assembly:** `SteamGuard.TOTP.dll`
-**Package:** `SteamGuard.TOTP` 1.1.2
+**Package:** `SteamGuard.TOTP` 1.1.3
 
 ## Interface Definition
 
@@ -171,7 +171,7 @@ The `totpKey` parameter must be a valid Base32 string per RFC 4648:
 |---------|---------|
 | 1.0.0 | Initial release |
 | 1.1.0 | Added `ITimeStepProvider` abstraction |
-| 1.1.2 | Current version |
+| 1.1.3 | Current version |
 
 **Breaking change policy:** Changes to this interface require major version bump.
 

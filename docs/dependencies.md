@@ -12,15 +12,15 @@ flowchart TD
     end
 
     subgraph "External Dependencies"
-        NuciExt[NuciExtensions 5.3.1]
+        NuciExt[NuciExtensions 6.0.3]
         BCL[System.Security.Cryptography<br/>System.Net<br/>System.Linq]
     end
 
     subgraph "Test Dependencies"
-        NUnit[NUnit 4.5.1]
-        Moq[Moq 4.20.72]
-        TestSdk[Microsoft.NET.Test.Sdk 18.3.0]
-        Adapter[NUnit3TestAdapter 6.2.0]
+        NUnit[NUnit 5.0.0]
+        Moq[Moq 4.21.0]
+        TestSdk[Microsoft.NET.Test.Sdk 18.13.0]
+        Adapter[NUnit3TestAdapter 6.4.0]
     end
 
     SteamGuard --> BCL
@@ -44,7 +44,7 @@ flowchart TD
 
 | Dependency | Version | Type | Used By | Purpose |
 |------------|---------|------|---------|---------|
-| `NuciExtensions` | 5.3.1 | NuGet package | `TimeStepProvider` | `DateTimeExtensions.GetElapsedUnixTime` for Unix time calculation |
+| `NuciExtensions` | 6.0.3 | NuGet package | `TimeStepProvider` | `DateTimeExtensions.GetElapsedUnixTime` for Unix time calculation |
 
 ### Transitive Dependencies
 
@@ -74,10 +74,10 @@ The library relies on the following BCL types:
 
 | Dependency | Version | Purpose |
 |------------|---------|---------|
-| `Microsoft.NET.Test.Sdk` | 18.3.0 | Test runner infrastructure |
-| `NUnit` | 4.5.1 | Test framework (attributes, assertions) |
-| `NUnit3TestAdapter` | 6.2.0 | NUnit integration with `dotnet test` |
-| `Moq` | 4.20.72 | Mocking `ITimeStepProvider` interface |
+| `Microsoft.NET.Test.Sdk` | 18.13.0 | Test runner infrastructure |
+| `NUnit` | 5.0.0 | Test framework (attributes, assertions) |
+| `NUnit3TestAdapter` | 6.4.0 | NUnit integration with `dotnet test` |
+| `Moq` | 4.21.0 | Mocking `ITimeStepProvider` interface |
 
 ## Dependency Direction Rules
 
@@ -113,11 +113,11 @@ flowchart LR
 
 | Dependency | Version | Pinning Strategy |
 |------------|---------|-----------------|
-| `NuciExtensions` | 5.3.1 | Exact version in csproj |
-| `Microsoft.NET.Test.Sdk` | 18.3.0 | Exact version in csproj |
-| `NUnit` | 4.5.1 | Exact version in csproj |
-| `NUnit3TestAdapter` | 6.2.0 | Exact version in csproj |
-| `Moq` | 4.20.72 | Exact version in csproj |
+| `NuciExtensions` | 6.0.3 | Exact version in csproj |
+| `Microsoft.NET.Test.Sdk` | 18.13.0 | Exact version in csproj |
+| `NUnit` | 5.0.0 | Exact version in csproj |
+| `NUnit3TestAdapter` | 6.4.0 | Exact version in csproj |
+| `Moq` | 4.21.0 | Exact version in csproj |
 
 ## Security Considerations
 

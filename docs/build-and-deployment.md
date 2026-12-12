@@ -107,13 +107,13 @@ dotnet pack SteamGuard.TOTP/SteamGuard.TOTP.csproj \
   --no-build \
   --output ./nupkg
 
-# Output: ./nupkg/SteamGuard.TOTP.1.1.2.nupkg
+# Output: ./nupkg/SteamGuard.TOTP.1.1.3.nupkg
 ```
 
 ### Package Contents
 
 ```
-SteamGuard.TOTP.1.1.2.nupkg
+SteamGuard.TOTP.1.1.3.nupkg
 ├── lib/net10.0/
 │   ├── SteamGuard.TOTP.dll
 │   └── SteamGuard.TOTP.xml
@@ -126,7 +126,7 @@ SteamGuard.TOTP.1.1.2.nupkg
 ```xml
 <PropertyGroup>
   <PackageId>SteamGuard.TOTP</PackageId>
-  <Version>1.1.2</Version>
+  <Version>1.1.3</Version>
   <Authors>Horatiu</Authors>
   <Description>Steam Guard TOTP code generator</Description>
   <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
@@ -177,7 +177,7 @@ git push origin v1.2.3
 # Get API key from nuget.org
 # Set as environment variable or use --api-key
 
-dotnet nuget push ./nupkg/SteamGuard.TOTP.1.1.2.nupkg \
+dotnet nuget push ./nupkg/SteamGuard.TOTP.1.1.3.nupkg \
   --source https://api.nuget.org/v3/index.json \
   --api-key $NUGET_API_KEY
 ```
@@ -185,7 +185,7 @@ dotnet nuget push ./nupkg/SteamGuard.TOTP.1.1.2.nupkg \
 ### Publish to GitHub Packages
 
 ```bash
-dotnet nuget push ./nupkg/SteamGuard.TOTP.1.1.2.nupkg \
+dotnet nuget push ./nupkg/SteamGuard.TOTP.1.1.3.nupkg \
   --source "github" \
   --api-key $GITHUB_TOKEN
 ```
@@ -194,7 +194,7 @@ dotnet nuget push ./nupkg/SteamGuard.TOTP.1.1.2.nupkg \
 
 ```bash
 # Symbols are included in .snupkg
-dotnet nuget push ./nupkg/SteamGuard.TOTP.1.1.2.snupkg \
+dotnet nuget push ./nupkg/SteamGuard.TOTP.1.1.3.snupkg \
   --source https://api.nuget.org/v3/index.json \
   --api-key $NUGET_API_KEY
 ```
@@ -327,7 +327,7 @@ jobs:
 
 ```bash
 # Install in consumer project
-dotnet add package SteamGuard.TOTP --version 1.1.2
+dotnet add package SteamGuard.TOTP --version 1.1.3
 ```
 
 ### GitHub Releases

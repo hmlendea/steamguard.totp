@@ -162,7 +162,7 @@ builder.Services.AddSingleton<ITimeStepProvider, CustomTimeStepProvider>();
     <Nullable>enable</Nullable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>SteamGuard.TOTP</PackageId>
-    <Version>1.1.2</Version>
+    <Version>1.1.3</Version>
     <Authors>Horatiu</Authors>
     <Description>Steam Guard TOTP code generator</Description>
     <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
@@ -173,7 +173,7 @@ builder.Services.AddSingleton<ITimeStepProvider, CustomTimeStepProvider>();
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NuciExtensions" Version="5.3.1" />
+    <PackageReference Include="NuciExtensions" Version="6.0.3" />
   </ItemGroup>
 </Project>
 ```
@@ -191,10 +191,10 @@ builder.Services.AddSingleton<ITimeStepProvider, CustomTimeStepProvider>();
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
-    <PackageReference Include="NUnit" Version="4.5.1" />
-    <PackageReference Include="NUnit3TestAdapter" Version="6.2.0" />
-    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+    <PackageReference Include="Moq" Version="4.21.0" />
   </ItemGroup>
 
   <ItemGroup>
