@@ -110,18 +110,18 @@ dotnet test /p:CollectCoverage=true /p:CoverletOutputFormat=opencover /p:Coverle
 
 ## Test Categories
 
-### 1. Known Vector Tests (RFC 6238)
+### 1. Known vector tests
 
 ```csharp
 [Test]
 public void GenerateAuthenticationCode_KnownVector_ReturnsExpectedCode()
 {
-    var provider = new FixedTimeStepProvider(55752480);
+    var provider = new FixedTimeStepProvider(613);
     var steamGuard = new SteamGuard(provider);
 
-    string code = steamGuard.GenerateAuthenticationCode("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ");
+    string code = steamGuard.GenerateAuthenticationCode("DPNAMYILQFCAOTVS32XGGV3DSX5JYSP3");
 
-    Assert.That(code, Is.EqualTo("R73NH"));
+    Assert.That(code, Is.EqualTo("D57RM"));
 }
 ```
 
@@ -239,19 +239,19 @@ dotnet test SteamGuard.TOTP.ArchitectureTests/SteamGuard.TOTP.ArchitectureTests.
 
 | Component | Coverage |
 |-----------|----------|
-| `SteamGuard.GenerateAuthenticationCode` | 100% |
-| `SteamGuard` constructors | 100% |
-| `TimeStepProvider.GetCurrentTimeStep` | 100% |
-| `FixedTimeStepProvider.GetCurrentTimeStep` | 100% |
-| Error paths | 100% |
+| `SteamGuard.GenerateAuthenticationCode` | Covered by unit and integration tests |
+| `SteamGuard` constructors | Covered |
+| `TimeStepProvider.GetCurrentTimeStep` | Covered |
+| `FixedTimeStepProvider.GetCurrentTimeStep` | Covered |
+| Error paths | Covered for null, blank, and invalid Base32 input |
 
 ### Coverage Gaps
 
 | Area | Status | Reason |
 |------|--------|--------|
-| Internal methods | Not covered | Implementation details |
-| Clock skew scenarios | Not covered | Requires time manipulation |
-| Concurrent access | Not covered | Thread safety by design |
+| Internal methods | Indirectly covered | Exercised through public methods |
+| Clock skew scenarios | Covered at boundary steps | `SteamGuardTimeStepIntegrationTests` tests adjacent time steps |
+| Concurrent access | Covered | `SteamGuardConcurrencyTests` exercises concurrent generation |
 
 ## CI/CD Integration
 

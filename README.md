@@ -83,7 +83,7 @@ string code = steamGuard.GenerateAuthenticationCode("DPNAMYILQFCAOTVS32XGGV3DSX5
 - `ISteamGuard` — the public contract for code generation. `SteamGuard` provides the default system-based time-step provider and an overload accepting a custom `ITimeStepProvider`.
 - `ITimeStepProvider` — the time abstraction that returns the current time step, used to make code generation deterministic in tests.
 
-`totpKey` is expected to be a Base32 secret. The current implementation does not perform explicit input validation: from the test suite, passing `""` throws `InvalidOperationException` and passing `null` throws `NullReferenceException`. Perform input checks before calling the library when strict validation behaviour is required.
+`totpKey` must be a non-blank Base32 secret. Null and blank values throw `ArgumentNullException` or `ArgumentException`; characters outside the Base32 alphabet throw `FormatException`. Lowercase keys are normalised to uppercase.
 
 ## 📦 Installation
 
@@ -184,7 +184,10 @@ See the [Architecture Documentation](./ARCHITECTURE.md) for the system context, 
 
 | Resource | Description |
 |----------|-------------|
-| [docs/](./docs/INDEX.md) | Extended documentation, including API reference, behaviour, and flows. |
+| [Documentation index](./docs/INDEX.md) | Navigation for the API reference, architecture, behaviours, execution flows, testing, and operations. |
+| [Quick start](./docs/quick-start.md) | Installation and first code-generation example. |
+| [API reference](./docs/api-reference/INDEX.md) | Public types, members, inputs, outputs, and exceptions. |
+| [Testing](./docs/testing.md) | Unit, integration, and architecture test strategy. |
 
 ## 🤝 Contributing
 

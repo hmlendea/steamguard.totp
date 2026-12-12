@@ -2,7 +2,7 @@
 
 **Namespace:** `SteamGuard.TOTP`
 **Assembly:** `SteamGuard.TOTP.dll`
-**Package:** `SteamGuard.TOTP` 1.1.1
+**Package:** `SteamGuard.TOTP` 1.1.2
 
 ## Interface Definition
 
@@ -41,9 +41,9 @@ Generates a 5-character Steam Guard authentication code from a Base32-encoded TO
 
 | Exception | Condition |
 |-----------|-----------|
-| `NullReferenceException` | `totpKey` is `null` |
-| `InvalidOperationException` | `totpKey` is empty string (`""`) |
-| `ArgumentException` | `totpKey` contains characters not in the Base32 alphabet |
+| `ArgumentNullException` | `totpKey` is `null` |
+| `ArgumentException` | `totpKey` is empty or consists only of whitespace |
+| `FormatException` | `totpKey` contains characters outside the Base32 alphabet |
 
 ### Remarks
 
@@ -52,7 +52,7 @@ Generates a 5-character Steam Guard authentication code from a Base32-encoded TO
 - **Time-dependent:** Output changes every 30 seconds
 - **No I/O:** No network, file, or console access
 - **No side effects:** Pure computation
-- **No validation:** Caller should validate Base32 format before calling
+- **Input validation:** Null and blank values are rejected; invalid Base32 characters throw `FormatException`
 
 ### Algorithm Overview
 
@@ -60,7 +60,7 @@ Generates a 5-character Steam Guard authentication code from a Base32-encoded TO
 2. **Time Step:** Get current 30-second interval since Unix epoch via `ITimeStepProvider`
 3. **HMAC-SHA1:** Compute HMAC-SHA1 of time step (big-endian) using decoded secret as key
 4. **Dynamic Truncation:** Extract 31-bit integer per RFC 4226
-5. **Alphabet Mapping:** Convert to 5-character code using Steam alphabet (base-32)
+5. **Alphabet Mapping:** Convert to a 5-character code by repeated modulo and division by 26 using the Steam alphabet
 
 ### Examples
 
@@ -151,7 +151,7 @@ The `totpKey` parameter must be a valid Base32 string per RFC 4648:
 | Property | Value |
 |----------|-------|
 | **Length** | Exactly 5 characters |
-| **Alphabet** | `23456789BCDFGHJKMNPQRTVWXY` (32 chars) |
+| **Alphabet** | `23456789BCDFGHJKMNPQRTVWXY` (26 characters) |
 | **Excluded chars** | `0, 1, 8, I, L, O, U, Z` (ambiguous characters) |
 | **Case** | Uppercase only |
 
@@ -171,7 +171,7 @@ The `totpKey` parameter must be a valid Base32 string per RFC 4648:
 |---------|---------|
 | 1.0.0 | Initial release |
 | 1.1.0 | Added `ITimeStepProvider` abstraction |
-| 1.1.1 | Current version |
+| 1.1.2 | Current version |
 
 **Breaking change policy:** Changes to this interface require major version bump.
 

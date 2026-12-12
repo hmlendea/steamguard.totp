@@ -107,13 +107,13 @@ dotnet pack SteamGuard.TOTP/SteamGuard.TOTP.csproj \
   --no-build \
   --output ./nupkg
 
-# Output: ./nupkg/SteamGuard.TOTP.1.0.0.nupkg
+# Output: ./nupkg/SteamGuard.TOTP.1.1.2.nupkg
 ```
 
 ### Package Contents
 
 ```
-SteamGuard.TOTP.1.0.0.nupkg
+SteamGuard.TOTP.1.1.2.nupkg
 ├── lib/net10.0/
 │   ├── SteamGuard.TOTP.dll
 │   └── SteamGuard.TOTP.xml
@@ -126,12 +126,12 @@ SteamGuard.TOTP.1.0.0.nupkg
 ```xml
 <PropertyGroup>
   <PackageId>SteamGuard.TOTP</PackageId>
-  <Version>1.0.0</Version>
+  <Version>1.1.2</Version>
   <Authors>Horatiu</Authors>
   <Description>Steam Guard TOTP code generator</Description>
   <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
-  <PackageProjectUrl>https://github.com/horatiu/steamguard.totp</PackageProjectUrl>
-  <RepositoryUrl>https://github.com/horatiu/steamguard.totp</RepositoryUrl>
+  <PackageProjectUrl>https://github.com/hmlendea/steamguard.totp</PackageProjectUrl>
+  <RepositoryUrl>https://github.com/hmlendea/steamguard.totp</RepositoryUrl>
   <RepositoryType>git</RepositoryType>
   <PackageTags>steam;totp;guard;authentication;2fa</PackageTags>
   <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
@@ -177,7 +177,7 @@ git push origin v1.2.3
 # Get API key from nuget.org
 # Set as environment variable or use --api-key
 
-dotnet nuget push ./nupkg/SteamGuard.TOTP.1.0.0.nupkg \
+dotnet nuget push ./nupkg/SteamGuard.TOTP.1.1.2.nupkg \
   --source https://api.nuget.org/v3/index.json \
   --api-key $NUGET_API_KEY
 ```
@@ -185,7 +185,7 @@ dotnet nuget push ./nupkg/SteamGuard.TOTP.1.0.0.nupkg \
 ### Publish to GitHub Packages
 
 ```bash
-dotnet nuget push ./nupkg/SteamGuard.TOTP.1.0.0.nupkg \
+dotnet nuget push ./nupkg/SteamGuard.TOTP.1.1.2.nupkg \
   --source "github" \
   --api-key $GITHUB_TOKEN
 ```
@@ -194,7 +194,7 @@ dotnet nuget push ./nupkg/SteamGuard.TOTP.1.0.0.nupkg \
 
 ```bash
 # Symbols are included in .snupkg
-dotnet nuget push ./nupkg/SteamGuard.TOTP.1.0.0.snupkg \
+dotnet nuget push ./nupkg/SteamGuard.TOTP.1.1.2.snupkg \
   --source https://api.nuget.org/v3/index.json \
   --api-key $NUGET_API_KEY
 ```
@@ -203,43 +203,15 @@ dotnet nuget push ./nupkg/SteamGuard.TOTP.1.0.0.snupkg \
 
 ### GitHub Actions Workflow (`.github/workflows/dotnet.yml`)
 
+The CI workflow runs on pushes and pull requests targeting `master`. It checks out the repository, installs .NET 10, restores dependencies, builds the solution, and runs all tests.
+
 ```yaml
-name: .NET
-
-on:
-  push:
-    branches: [master]
-  pull_request:
-    branches: [master]
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
-
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: '10.0.x'
-
-    - name: Restore
-      run: dotnet restore SteamGuard.TOTP.slnx
-
-    - name: Build
-      run: dotnet build SteamGuard.TOTP.slnx --configuration Release --no-restore
-
-    - name: Test
-      run: dotnet test SteamGuard.TOTP.slnx --configuration Release --no-build --logger "trx"
-
-    - name: Pack
-      run: dotnet pack SteamGuard.TOTP/SteamGuard.TOTP.csproj --configuration Release --no-build --output ./nupkg
-
-    - name: Upload Artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: nupkg
-        path: ./nupkg/*.nupkg
+- name: Restore dependencies
+  run: dotnet restore
+- name: Build
+  run: dotnet build --no-restore
+- name: Test
+  run: dotnet test --no-build --verbosity normal
 ```
 
 ### Release Workflow (`.github/workflows/github-release.yml`)
@@ -261,6 +233,10 @@ jobs:
     permissions:
       contents: write
 
+    env:
+      NUGET_PACKAGE_NAME: SteamGuard.TOTP
+
+    steps:
     - uses: actions/checkout@v7
       with:
         fetch-depth: 0
@@ -287,8 +263,13 @@ jobs:
     - name: Create the NuGet package
       run: dotnet pack -c Release --output ./nupkg -p:Version=${{ steps.version.outputs.version }}
 
+    - name: Restore the dependencies
+      run: dotnet restore
+
     - name: Upload the package to the GitHub Release
-      run: gh release upload "${{ github.event.release.tag_name }}" "./nupkg/SteamGuard.TOTP.${{ steps.version.outputs.version }}.nupkg" --clobber
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: gh release upload "${{ github.event.release.tag_name }}" "./nupkg/${NUGET_PACKAGE_NAME}.${{ steps.version.outputs.version }}.nupkg" --clobber
 ```
 
 ## Deployment Targets
@@ -297,7 +278,7 @@ jobs:
 
 ```bash
 # Install in consumer project
-dotnet add package SteamGuard.TOTP --version 1.0.0
+dotnet add package SteamGuard.TOTP --version 1.1.2
 ```
 
 ### GitHub Releases

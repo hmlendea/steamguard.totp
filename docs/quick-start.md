@@ -7,7 +7,7 @@ Get started with SteamGuard.TOTP in 5 minutes.
 ## Prerequisites
 
 - .NET 10 SDK
-- A Steam shared secret (Base32 encoded)
+- A Steam shared secret (Base32 encoded, using `A-Z` and `2-7`)
 
 ## Installation
 
@@ -30,7 +30,7 @@ string sharedSecret = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
 string code = steamGuard.GenerateAuthenticationCode(sharedSecret);
 
 Console.WriteLine($"Steam Guard Code: {code}");
-// Output: Steam Guard Code: R73NH
+// Output: a five-character Steam Guard code
 ```
 
 ## Dependency Injection (ASP.NET Core)
@@ -59,12 +59,12 @@ app.Run();
 [Test]
 public void TestCodeGeneration()
 {
-    var provider = new FixedTimeStepProvider(55752480); // 2023-01-01T12:00:00Z
+    var provider = new FixedTimeStepProvider(613);
     var steamGuard = new SteamGuard(provider);
 
-    string code = steamGuard.GenerateAuthenticationCode("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ");
+    string code = steamGuard.GenerateAuthenticationCode("DPNAMYILQFCAOTVS32XGGV3DSX5JYSP3");
 
-    Assert.That(code, Is.EqualTo("R73NH"));
+    Assert.That(code, Is.EqualTo("D57RM"));
 }
 ```
 
@@ -73,7 +73,7 @@ public void TestCodeGeneration()
 | Issue | Solution |
 |-------|----------|
 | `ArgumentNullException` | Pass non-null secret |
-| `ArgumentException` | Pass non-empty secret |
+| `ArgumentException` | Pass a non-blank secret |
 | `FormatException` | Ensure secret is valid Base32 (A-Z, 2-7) |
 | Code doesn't work | Sync system clock (NTP) |
 

@@ -46,14 +46,14 @@ public string GenerateAuthenticationCode(string totpKey)
 ```
 
 **Parameters:**
-- `totpKey`: Base32-encoded TOTP shared secret (expected format, not validated)
+- `totpKey`: Non-blank Base32-encoded TOTP shared secret
 
 **Returns:** 5-character Steam Guard authentication code
 
 **Exceptions:**
-- `NullReferenceException` if `totpKey` is null (from `ToUpper()`)
-- `InvalidOperationException` if `totpKey` is empty (from `IndexOf` returning -1)
-- `ArgumentException` if `totpKey` contains invalid Base32 characters
+- `ArgumentNullException` if `totpKey` is null
+- `ArgumentException` if `totpKey` is empty or whitespace
+- `FormatException` if `totpKey` contains invalid Base32 characters
 
 **Side effects:** None (pure computation)
 
@@ -89,8 +89,9 @@ static byte[] EncodeToBase32(string source)
 **Example:** `"JBSWY3DPEHPK3PXP"` (16 chars) → 80 bits → 10 bytes
 
 **Edge cases:**
-- Empty string → `bits.Length = 0` → `Range(0, 0)` → empty array → HMAC with empty key
-- Invalid character → `IndexOf` returns -1 → `Convert.ToString(-1, 2)` → "-1" → exception
+- Blank input is rejected before decoding by `ArgumentException.ThrowIfNullOrWhiteSpace`
+- Invalid character → `GetBase32Value` throws `FormatException`
+- Lowercase characters are converted with `ToUpperInvariant` before decoding
 
 #### `ComputeTotp(HashAlgorithm algorithm)`
 
@@ -142,9 +143,9 @@ static string GenerateCodeFromBinCode(int binCode)
 }
 ```
 
-**Algorithm:** Base-32 conversion using Steam alphabet (least significant digit first)
+**Algorithm:** Repeated modulo and division by the alphabet length (least significant digit first)
 
-**Alphabet:** 32 chars → `binCode % 32` gives index, `binCode /= 32` shifts right
+**Alphabet:** 26 characters → `binCode % 26` gives the index, `binCode /= 26` shifts right
 
 **Output:** Always 5 characters from `23456789BCDFGHJKMNPQRTVWXY`
 
@@ -240,7 +241,7 @@ var code = steamGuard.GenerateAuthenticationCode("DPNAMYILQFCAOTVS32XGGV3DSX5JYS
 
 ### Known Limitations
 
-1. **No input validation** — caller must ensure valid Base32
+1. **Input validation** — null and blank keys are rejected, and invalid Base32 characters throw `FormatException`
 2. **Case-sensitive alphabet** — `AllowedTotpKeyCharacters` is uppercase only; input is converted via `ToUpper()`
 3. **No padding support** — RFC 4648 padding (`=`) not handled
 4. **Fixed algorithm** — HMAC-SHA1 only; no SHA-256/512 variants

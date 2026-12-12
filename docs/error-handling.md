@@ -10,9 +10,9 @@ This document describes the error handling strategy of the SteamGuard.TOTP libra
 
 | Exception | Thrown By | Condition |
 |-----------|-----------|-----------|
-| `ArgumentNullException` | `SteamGuard.GenerateAuthenticationCode` | `sharedSecret` is `null` |
-| `ArgumentException` | `SteamGuard.GenerateAuthenticationCode` | `sharedSecret` is empty |
-| `FormatException` | `SteamGuard.GenerateAuthenticationCode` | `sharedSecret` contains invalid Base32 characters |
+| `ArgumentNullException` | `SteamGuard.GenerateAuthenticationCode` | `totpKey` is `null` |
+| `ArgumentException` | `SteamGuard.GenerateAuthenticationCode` | `totpKey` is empty or whitespace |
+| `FormatException` | `SteamGuard.GenerateAuthenticationCode` | `totpKey` contains invalid Base32 characters |
 
 ### Internal Exceptions
 
@@ -33,8 +33,7 @@ try
 }
 catch (ArgumentNullException ex)
 {
-    // ex.Message: "Shared secret cannot be null. (Parameter 'sharedSecret')"
-    // ex.ParamName: "sharedSecret"
+    // ex.ParamName: "totpKey"
     Console.WriteLine($"Parameter error: {ex.ParamName}");
 }
 ```
@@ -48,8 +47,8 @@ try
 }
 catch (ArgumentException ex)
 {
-    // ex.Message: "Shared secret cannot be empty. (Parameter 'sharedSecret')"
-    // ex.ParamName: "sharedSecret"
+    // ex.Message identifies the `totpKey` argument as blank
+    // ex.ParamName: "totpKey"
     Console.WriteLine($"Invalid argument: {ex.Message}");
 }
 ```
@@ -349,8 +348,8 @@ catch (FormatException ex)
 
 | Exception | Message Pattern |
 |-----------|-----------------|
-| `ArgumentNullException` | `Shared secret cannot be null. (Parameter 'sharedSecret')` |
-| `ArgumentException` | `Shared secret cannot be empty. (Parameter 'sharedSecret')` |
+| `ArgumentNullException` | `totpKey` is null |
+| `ArgumentException` | `totpKey` is empty or whitespace |
 | `FormatException` | `Invalid Base32 string: contains invalid characters.` |
 
 ## Related Documents

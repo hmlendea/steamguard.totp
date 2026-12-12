@@ -83,14 +83,14 @@ public void GenerateAuthenticationCode_ReturnsCodeOfCorrectLength()
 [Test]
 public void GenerateAuthenticationCode_ThrowsOnEmptyKey()
 {
-    Assert.Throws<InvalidOperationException>(() =>
+    Assert.Throws<ArgumentException>(() =>
         steamGuard.GenerateAuthenticationCode(""));
 }
 
 [Test]
 public void GenerateAuthenticationCode_ThrowsOnNullKey()
 {
-    Assert.Throws<NullReferenceException>(() =>
+    Assert.Throws<ArgumentNullException>(() =>
         steamGuard.GenerateAuthenticationCode(null!));
 }
 ```
@@ -150,11 +150,11 @@ flowchart TD
     RunTests --> Report
 
     subgraph TestCases [Test Cases]
-        TC1[Known Vector Tests<br/>8 test cases]
-        TC2[Code Length Test]
-        TC3[Empty Key Test]
-        TC4[Null Key Test]
-        TC5[Character Set Test]
+        TC1[Known Vector Tests]
+        TC2[Code Format Tests]
+        TC3[Input Validation Tests]
+        TC4[Concurrency and Reference Tests]
+        TC5[Architecture Tests]
     end
 
     RunTests --> TC1
@@ -180,12 +180,12 @@ flowchart TD
 
 **Output Example:**
 ```
-Test run for /home/horatiu/Proiecte/steamguard.totp/SteamGuard.TOTP.UnitTests/bin/Debug/net10.0/SteamGuard.TOTP.UnitTests.dll
+Test run for `SteamGuard.TOTP.UnitTests/bin/Debug/net10.0/SteamGuard.TOTP.UnitTests.dll`
 Microsoft (R) Test Execution Command Line Tool Version 18.3.0
 Copyright (c) Microsoft Corporation.  All rights reserved.
 
 Starting test execution, please wait...
-Passed!  - Failed: 0, Passed: 12, Total: 12
+Passed!  - Failed: 0, Passed: 304, Total: 304
 ```
 
 ## Coverage Analysis
@@ -208,11 +208,8 @@ Passed!  - Failed: 0, Passed: 12, Total: 12
 
 | Gap | Impact | Mitigation |
 |-----|--------|------------|
-| No invalid Base32 character test | Medium | Could add test with invalid chars |
 | No performance benchmarks | Low | Not critical for this library |
-| No concurrency tests | Low | Stateless design implies thread safety |
-| No integration tests | N/A | No external integrations |
-| No property-based testing | Low | Fixed test vectors sufficient for algorithm |
+| No property-based testing | Low | Fixed test vectors and reference-agreement tests cover the algorithm |
 
 ## Running Tests Locally
 
