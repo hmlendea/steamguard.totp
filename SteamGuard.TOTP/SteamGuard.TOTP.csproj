@@ -3,17 +3,21 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>SteamGuard.TOTP</RootNamespace>
-    <Version>1.1.0</Version>
-    <Description>Generate Steam Guard codes using a TOTP key</Description>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>true</IsPackable>
+    <Version>1.1.3</Version>
+    <Description>Library for generating Steam Guard authentication codes from a Steam shared secret (Base32 TOTP key).</Description>
     <Authors>Horațiu Mlendea</Authors>
-    <Copyright>Copyright 2025 © Horațiu Mlendea</Copyright>
+    <Copyright>Copyright 2026 © Horațiu Mlendea</Copyright>
     <RepositoryUrl>https://github.com/hmlendea/steamguard.totp</RepositoryUrl>
     <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
-    <PackageTags>Steam 2FA TOTP Authentication</PackageTags>
+    <PackageTags>Steam 2FA TOTP MFA Authentication</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NuciExtensions" Version="5.3.1" />
+    <PackageReference Include="NuciExtensions" Version="6.0.3" />
   </ItemGroup>
 
 </Project>
