@@ -1,6 +1,7 @@
 [![Donate](https://img.shields.io/badge/-%E2%99%A5%20Donate-%23ff69b4)](https://hmlendea.go.ro/fund.html)
 [![Latest Release](https://img.shields.io/github/v/release/hmlendea/steamguard.totp)](https://github.com/hmlendea/steamguard.totp/releases/latest)
 [![Build Status](https://github.com/hmlendea/steamguard.totp/actions/workflows/dotnet.yml/badge.svg)](https://github.com/hmlendea/steamguard.totp/actions/workflows/dotnet.yml)
+[![Security Scan](https://github.com/hmlendea/steamguard.totp/actions/workflows/security.yml/badge.svg)](https://github.com/hmlendea/steamguard.totp/actions/workflows/security.yml)
 [![NuGet](https://img.shields.io/nuget/v/SteamGuard.TOTP)](https://nuget.org/packages/SteamGuard.TOTP)
 [![License](https://img.shields.io/github/license/hmlendea/steamguard.totp)](https://github.com/hmlendea/steamguard.totp/blob/master/LICENSE)
 
@@ -153,6 +154,7 @@ The `.github/workflows/dotnet.yml` workflow restores, builds, and tests the solu
 | [ .NET ](https://github.com/hmlendea/steamguard.totp/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores, builds, and tests the solution on pushes and pull requests to `master`. |
 | [ GitHub Release ](https://github.com/hmlendea/steamguard.totp/blob/master/.github/workflows/github-release.yml) | Release publication | Packs the NuGet package when a release is published, uploads it to the GitHub Release, and appends its SHA256 checksum to the release notes. |
 | [ NuGet.org Release ](https://github.com/hmlendea/steamguard.totp/blob/master/.github/workflows/nuget-release.yml) | NuGet publication | Packs the NuGet package when a release is published and pushes it to NuGet.org using trusted publishing. |
+| [ Security ](https://github.com/hmlendea/steamguard.totp/blob/master/.github/workflows/security.yml) | Security scanning | Restores the solution, checks for vulnerable packages, and runs CodeQL analysis on pushes and pull requests to `master` and on a weekly schedule. |
 
 ## 🗂️ Project Structure
 
