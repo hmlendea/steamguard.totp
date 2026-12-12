@@ -14,9 +14,10 @@ A lightweight .NET library for generating Steam Guard authentication codes from 
 - [Capabilities](#capabilities)
 - [Usage](#usage)
   - [Examples](#examples)
+- [Compatibility](#compatibility)
 - [Installation](#installation)
   - [Package Manager Installation](#package-manager-installation)
-- [Compatibility](#compatibility)
+- [Configuration](#configuration)
 - [Privacy and Data](#privacy-and-data)
 - [Development](#development)
   - [Requirements](#requirements)
@@ -24,12 +25,17 @@ A lightweight .NET library for generating Steam Guard authentication codes from 
   - [Build](#build)
   - [Test](#test)
   - [Continuous Integration](#continuous-integration)
+  - [Release](#release)
+  - [Dependencies](#dependencies)
 - [GitHub Actions](#github-actions)
 - [Project Structure](#project-structure)
   - [Projects and Packages](#projects-and-packages)
   - [Directories](#directories)
 - [Architecture](#architecture)
 - [Documentation](#documentation)
+- [API Reference](#api-reference)
+- [FAQ](#faq)
+- [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 - [Code of Conduct](#code-of-conduct)
 - [Related Projects](#related-projects)
@@ -103,6 +109,10 @@ Or, via the `Package Manager Console`:
 Install-Package SteamGuard.TOTP
 ```
 
+## ⚙️ Configuration
+
+SteamGuard.TOTP has no configuration files, environment variables, command-line options, network ports, or external runtime settings. The public configuration surface is the `ITimeStepProvider` dependency supplied to `SteamGuard`.
+
 ## 🧩 Compatibility
 
 | Component | Supported Versions | Notes |
@@ -114,6 +124,10 @@ Install-Package SteamGuard.TOTP
 SteamGuard.TOTP is a local computation library that performs no network access, telemetry, or persistent storage.
 
 For the detailed description of how the application handles privacy and personal data, see the [Privacy Statement](./PRIVACY.md).
+
+| Data | Purpose | Storage | Retention | Optional |
+|------|---------|---------|-----------|----------|
+| Base32 TOTP secret | Generate a Steam Guard authentication code | Managed memory in the consuming process | During code generation only | Yes |
 
 ## 🛠️ Development
 
@@ -146,6 +160,16 @@ dotnet test
 ### Continuous Integration
 
 The `.github/workflows/dotnet.yml` workflow restores, builds, and tests the solution on pushes and pull requests to `master`. Reproduce it locally with `dotnet restore`, `dotnet build`, and `dotnet test`.
+
+### Release
+
+Create a GitHub release to trigger the repository's release workflows. The workflows derive the package version from the release tag, pack `SteamGuard.TOTP`, upload the package to the GitHub release, append its SHA256 checksum to the release notes, and publish the package to NuGet.org using trusted publishing.
+
+### Dependencies
+
+| Package | Version | Scope | Purpose |
+|---------|---------|-------|---------|
+| `NuciExtensions` | `6.0.3` | Runtime | Provides elapsed Unix time calculation for the default time-step provider. |
 
 ## ⚙️ GitHub Actions
 
@@ -191,6 +215,18 @@ See the [Architecture Documentation](./ARCHITECTURE.md) for the system context, 
 | [Quick start](./docs/quick-start.md) | Installation and first code-generation example. |
 | [API reference](./docs/api-reference/INDEX.md) | Public types, members, inputs, outputs, and exceptions. |
 | [Testing](./docs/testing.md) | Unit, integration, and architecture test strategy. |
+
+## 🌐 API Reference
+
+The public API is documented in the [API reference](./docs/api-reference/INDEX.md), including interfaces, members, inputs, outputs, and exceptions.
+
+## ❓ FAQ
+
+See the [FAQ](./docs/faq.md) for responses to frequently raised inquiries.
+
+## 🩺 Troubleshooting
+
+See [Troubleshooting Guide](./docs/troubleshooting.md) for diagnostic procedures and resolutions to recurring problems.
 
 ## 🤝 Contributing
 
