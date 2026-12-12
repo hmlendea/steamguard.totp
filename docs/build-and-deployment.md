@@ -272,6 +272,55 @@ jobs:
       run: gh release upload "${{ github.event.release.tag_name }}" "./nupkg/${NUGET_PACKAGE_NAME}.${{ steps.version.outputs.version }}.nupkg" --clobber
 ```
 
+### NuGet.org Release Workflow (`.github/workflows/nuget-release.yml`)
+
+The NuGet.org release workflow also triggers when a GitHub Release is published. It packs the NuGet package, exchanges the GitHub Actions OIDC token for a temporary NuGet API key through `NuGet/login`, and pushes the package to NuGet.org. The repository must define the `NUGET_USER` secret and have NuGet trusted publishing configured.
+
+```yaml
+name: NuGet.org Release
+
+on:
+  release:
+    types: [ published ]
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    env:
+      NUGET_PACKAGE_NAME: SteamGuard.TOTP
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: ${{ steps.dotnet.outputs.version }}.x
+
+    - name: Restore the dependencies
+      run: dotnet restore
+
+    - name: Create the NuGet package
+      run: dotnet pack -c Release --output ./nupkg -p:Version=${{ steps.version.outputs.version }}
+
+    - name: NuGet login (OIDC to temporary API key)
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: ${{ secrets.NUGET_USER }}
+
+    - name: Publish the NuGet package
+      run: dotnet nuget push "./nupkg/${NUGET_PACKAGE_NAME}.${{ steps.version.outputs.version }}.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+```
+
 ## Deployment Targets
 
 ### NuGet Package Consumers
@@ -344,4 +393,5 @@ dotnet add reference ../SteamGuard.TOTP/SteamGuard.TOTP.csproj
 - [Dependencies](dependencies.md)
 - [CI Workflow](../.github/workflows/dotnet.yml)
 - [Release Workflow](../.github/workflows/github-release.yml)
+- [NuGet.org Release Workflow](../.github/workflows/nuget-release.yml)
 - [Contributing](../CONTRIBUTING.md)

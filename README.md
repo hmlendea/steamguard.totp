@@ -152,6 +152,7 @@ The `.github/workflows/dotnet.yml` workflow restores, builds, and tests the solu
 |----------|---------|--------------|
 | [ .NET ](https://github.com/hmlendea/steamguard.totp/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores, builds, and tests the solution on pushes and pull requests to `master`. |
 | [ GitHub Release ](https://github.com/hmlendea/steamguard.totp/blob/master/.github/workflows/github-release.yml) | Release publication | Packs the NuGet package when a release is published, uploads it to the GitHub Release, and appends its SHA256 checksum to the release notes. |
+| [ NuGet.org Release ](https://github.com/hmlendea/steamguard.totp/blob/master/.github/workflows/nuget-release.yml) | NuGet publication | Packs the NuGet package when a release is published and pushes it to NuGet.org using trusted publishing. |
 
 ## 🗂️ Project Structure
 
