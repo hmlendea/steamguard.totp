@@ -95,7 +95,7 @@ if (!SteamGuardValidator.IsValidSharedSecret(secret))
 ```bash
 dotnet restore
 # Or
-dotnet add package NuciExtensions --version 5.3.1
+dotnet add package NuciExtensions --version 6.0.3
 ```
 
 #### CS0246: Type Not Found
@@ -132,7 +132,7 @@ public void MyTest()
 **Solution**:
 ```bash
 # Ensure test adapter installed
-dotnet add package NUnit3TestAdapter --version 6.2.0
+dotnet add package NUnit3TestAdapter --version 6.4.0
 
 # Run with explicit filter
 dotnet test --filter "FullyQualifiedName~SteamGuardTests"

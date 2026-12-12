@@ -58,10 +58,10 @@ SteamGuard.TOTP.IntegrationTests/
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| Microsoft.NET.Test.Sdk | 18.3.0 | Test runner |
-| NUnit | 4.5.1 | Test framework |
-| NUnit3TestAdapter | 6.2.0 | VS Test integration |
-| Moq | 4.20.72 | Mocking |
+| Microsoft.NET.Test.Sdk | 18.13.0 | Test runner |
+| NUnit | 5.0.0 | Test framework |
+| NUnit3TestAdapter | 6.4.0 | VS Test integration |
+| Moq | 4.21.0 | Mocking |
 | TngTech.ArchUnitNET.NUnit | 0.13.5 | Compiled dependency rules |
 | Microsoft.CodeAnalysis.CSharp | 5.12.0 | Roslyn source and syntax analysis |
 

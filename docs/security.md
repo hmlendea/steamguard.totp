@@ -118,7 +118,7 @@ await steamClient.ConfirmTradeAsync(tradeId, code);
 
 | Package | Version | Security Review |
 |---------|---------|-----------------|
-| NuciExtensions | 5.3.1 | Compile-time only; no runtime network calls |
+| NuciExtensions | 6.0.3 | Compile-time only; no runtime network calls |
 
 ### Transitive Dependencies
 

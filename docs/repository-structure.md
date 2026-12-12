@@ -129,13 +129,13 @@ steamguard.totp/
 ```xml
 <TargetFramework>net10.0</TargetFramework>
 <RootNamespace>SteamGuard.TOTP</RootNamespace>
-<Version>1.1.2</Version>
+<Version>1.1.3</Version>
 <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
 <RepositoryUrl>https://github.com/hmlendea/steamguard.totp</RepositoryUrl>
 ```
 
 **Dependencies:**
-- `NuciExtensions` 5.3.1 (for `DateTimeExtensions.GetElapsedUnixTime`)
+- `NuciExtensions` 6.0.3 (for `DateTimeExtensions.GetElapsedUnixTime`)
 
 ### SteamGuard.TOTP.UnitTests.csproj
 
@@ -145,10 +145,10 @@ steamguard.totp/
 ```
 
 **Dependencies:**
-- `Microsoft.NET.Test.Sdk` 18.3.0
-- `Moq` 4.20.72
-- `NUnit` 4.5.1
-- `NUnit3TestAdapter` 6.2.0
+- `Microsoft.NET.Test.Sdk` 18.13.0
+- `Moq` 4.21.0
+- `NUnit` 5.0.0
+- `NUnit3TestAdapter` 6.4.0
 - Project reference to `SteamGuard.TOTP`
 
 ## Build Output

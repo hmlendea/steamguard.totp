@@ -119,7 +119,7 @@ string secret = await secretClient.GetSecretAsync("steam-shared-secret");
 
 ```xml
 <!-- SteamGuard.TOTP.csproj -->
-<PackageReference Include="SteamGuard.TOTP" Version="1.1.2" />
+<PackageReference Include="SteamGuard.TOTP" Version="1.1.3" />
 ```
 
 #### Updating Dependencies

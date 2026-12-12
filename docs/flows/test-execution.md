@@ -5,8 +5,8 @@ This document describes how the test suite verifies the SteamGuard.TOTP algorith
 ## Test Project Structure
 
 **Location:** `SteamGuard.TOTP.UnitTests/`
-**Framework:** NUnit 4.5.1 with Moq 4.20.72
-**Test Adapter:** NUnit3TestAdapter 6.2.0
+**Framework:** NUnit 5.0.0 with Moq 4.21.0
+**Test Adapter:** NUnit3TestAdapter 6.4.0
 
 ## Test Classes
 
@@ -181,7 +181,7 @@ flowchart TD
 **Output Example:**
 ```
 Test run for `SteamGuard.TOTP.UnitTests/bin/Debug/net10.0/SteamGuard.TOTP.UnitTests.dll`
-Microsoft (R) Test Execution Command Line Tool Version 18.3.0
+Microsoft (R) Test Execution Command Line Tool Version 18.13.0
 Copyright (c) Microsoft Corporation.  All rights reserved.
 
 Starting test execution, please wait...
