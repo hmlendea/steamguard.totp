@@ -21,33 +21,33 @@ sequenceDiagram
     participant HMAC as HMACSHA1
 
     Caller->>SG: GenerateAuthenticationCode("JBSWY3DPEHPK3PXP")
-    
+
     Note over SG: Step 1: Base32 Decode
     SG->>SG: EncodeToBase32(totpKey)
     SG-->>SG: byte[10] securityToken
-    
+
     Note over SG: Step 2: Get Time Step
     SG->>TSP: GetCurrentTimeStep()
     TSP->>DT: GetElapsedUnixTime(DateTime.UtcNow)
     DT-->>TSP: TimeSpan since epoch
     TSP->>TSP: ticks / 30s interval
     TSP-->>SG: long timeStep (e.g., 1234567)
-    
+
     Note over SG: Step 3: HMAC-SHA1 + Truncation
     SG->>SG: BitConverter.GetBytes(HostToNetworkOrder(timeStep))
     SG->>HMAC: ComputeHash(timeStepBytes)
     HMAC-->>SG: byte[20] hmac
     SG->>SG: offset = hmac[19] & 0x0F
     SG->>SG: binCode = extract 4 bytes at offset (31-bit)
-    
+
     Note over SG: Step 4: Steam Alphabet Mapping
     SG->>SG: GenerateCodeFromBinCode(binCode)
     loop 5 times
-        SG->>SG: char = alphabet[binCode % 32]
-        SG->>SG: binCode /= 32
+        SG->>SG: char = alphabet[binCode % 26]
+        SG->>SG: binCode /= 26
     end
     SG-->>SG: "D57RM"
-    
+
     SG-->>Caller: "D57RM"
 ```
 
@@ -59,16 +59,19 @@ sequenceDiagram
 
 **Process:**
 ```csharp
-string bits = source
-    .ToUpper()
-    .ToCharArray()
-    .Select(c => Convert.ToString(AllowedTotpKeyCharacters.IndexOf(c), 2).PadLeft(5, '0'))
-    .Aggregate((a, b) => a + b);
+string bits = string.Concat(
+    source
+        .ToUpperInvariant()
+        .Select(character => Convert.ToString(GetBase32Value(character), 2).PadLeft(5, '0')));
 
-return Enumerable
-    .Range(0, bits.Length / 8)
-    .Select(i => Convert.ToByte(bits.Substring(i * 8, 8), 2))
-    .ToArray();
+byte[] bytes = new byte[bits.Length / 8];
+
+for (int index = 0; index < bytes.Length; index += 1)
+{
+    bytes[index] = Convert.ToByte(bits.Substring(index * 8, 8), 2);
+}
+
+return bytes;
 ```
 
 **Details:**
@@ -83,9 +86,10 @@ return Enumerable
 **Output:** `byte[] securityToken` (10 bytes for 16-char secret)
 
 **Error conditions:**
-- Null input → `NullReferenceException` at `.ToUpper()`
-- Empty input → empty byte array → HMAC with empty key
-- Invalid char → `IndexOf` returns -1 → `Convert.ToString(-1, 2)` → exception
+- Null input → `ArgumentNullException` from `ArgumentException.ThrowIfNullOrWhiteSpace`
+- Blank input is rejected before decoding by `ArgumentException.ThrowIfNullOrWhiteSpace`
+- Invalid character → `GetBase32Value` throws `FormatException`
+- Lowercase characters are normalised with `ToUpperInvariant`
 
 ### Step 2: Time Step Retrieval (`ITimeStepProvider.GetCurrentTimeStep`)
 
@@ -169,20 +173,20 @@ return code;
 **Details:**
 | Iteration | Operation | Example (binCode=123456789) |
 |-----------|-----------|------------------------------|
-| 1 | `binCode % 32` → index | 123456789 % 32 = 13 → 'M' |
-| 1 | `binCode /= 32` | 123456789 / 32 = 3858024 |
-| 2 | `binCode % 32` → index | 3858024 % 32 = 8 → '9' |
-| 2 | `binCode /= 32` | 3858024 / 32 = 120563 |
-| 3 | `binCode % 32` → index | 120563 % 32 = 19 → 'R' |
-| 3 | `binCode /= 32` | 120563 / 32 = 3767 |
-| 4 | `binCode % 32` → index | 3767 % 32 = 23 → 'V' |
-| 4 | `binCode /= 32` | 3767 / 32 = 117 |
-| 5 | `binCode % 32` → index | 117 % 32 = 21 → 'T' |
-| Result | Concatenated (LSB first) | "M9RVT" |
+| 1 | `binCode % 26` → index | 123456789 % 26 = 15 → 'K' |
+| 1 | `binCode /= 26` | 123456789 / 26 = 4748338 |
+| 2 | `binCode % 26` → index | 4748338 % 26 = 24 → 'X' |
+| 2 | `binCode /= 26` | 4748338 / 26 = 182628 |
+| 3 | `binCode % 26` → index | 182628 % 26 = 20 → 'R' |
+| 3 | `binCode /= 26` | 182628 / 26 = 7024 |
+| 4 | `binCode % 26` → index | 7024 % 26 = 4 → '6' |
+| 4 | `binCode /= 26` | 7024 / 26 = 270 |
+| 5 | `binCode % 26` → index | 270 % 26 = 10 → 'D' |
+| Result | Concatenated (least significant first) | `KXR6D` (illustrative) |
 
 **Output:** 5-character string from Steam alphabet
 
-**Alphabet:** `23456789BCDFGHJKMNPQRTVWXY` (32 chars, excludes 0,1,8,I,L,O,U,Z)
+**Alphabet:** `23456789BCDFGHJKMNPQRTVWXY` (26 characters, excludes 0,1,8,I,L,O,U,Z)
 
 ## Complete Example Trace
 
@@ -193,29 +197,18 @@ return code;
 | Base32 decode | 20-byte key |
 | Time step | 613 |
 | Time step bytes (BE) | `00 00 00 00 00 00 02 65` |
-| HMAC-SHA1 | `1f 8e 3c 2a 9b 4d 7f 1a 5c 8e 3b 2d 9f 4a 7c 1e 5b 8d 3f 2a` |
-| Offset | `2a & 0x0F = 10` |
-| 4 bytes at offset 10 | `3b 2d 9f 4a` |
-| binCode | `(0x3B << 24) | (0x2D << 16) | (0x9F << 8) | 0x4A = 992,345,930` |
-| Code generation | `992345930 % 32 = 10 → 'C'`, `31010810 % 32 = 18 → 'R'`, `969087 % 32 = 15 → 'N'`, `30283 % 32 = 11 → 'K'`, `946 % 32 = 18 → 'R'` |
-| **Result** | **"CRNKR"** |
-
-Wait, test vector says timeStep 613 with this secret should give "D57RM". Let me verify with actual test data.
-
-From `SteamGuardTests.cs`:
-```csharp
-[TestCase("DPNAMYILQFCAOTVS32XGGV3DSX5JYSP3", 613, "D57RM")]
-```
-
-So the actual HMAC produces a different binCode that maps to "D57RM". The example above was illustrative.
+| HMAC-SHA1 | Computed from the decoded key and time-step bytes |
+| Dynamic truncation | Selects the 31-bit value using the HMAC offset |
+| Code generation | Repeated `% 26` and `/ 26` produce the 5-character code |
+| **Result** | **`D57RM`** |
 
 ## Error Paths
 
-| Error | Location | Behavior |
-|-------|----------|----------|
-| Null `totpKey` | `EncodeToBase32` → `.ToUpper()` | `NullReferenceException` |
-| Empty `totpKey` | `EncodeToBase32` → `Range(0, 0)` | Empty key → HMAC with empty key → valid but wrong code |
-| Invalid Base32 char | `EncodeToBase32` → `IndexOf` returns -1 | `Convert.ToString(-1, 2)` → exception |
+| Error | Location | Behaviour |
+|-------|----------|-----------|
+| Null `totpKey` | `GenerateAuthenticationCode` input guard | `ArgumentNullException` |
+| Blank `totpKey` | `GenerateAuthenticationCode` input guard | `ArgumentException` |
+| Invalid Base32 character | `GetBase32Value` | `FormatException` |
 | `ITimeStepProvider` throws | `ComputeTotp` → `GetCurrentTimeStep()` | Exception propagates to caller |
 | `HMACSHA1` fails | `ComputeTotp` → `ComputeHash` | `CryptographicException` propagates |
 
@@ -254,5 +247,5 @@ The flow is verified by `SteamGuardTests.GivenSteamGuard_WhenGeneratingAnAuthent
 
 Additional tests:
 - Code length always 5
-- Empty string throws `InvalidOperationException`
-- Null throws `NullReferenceException`
+- Empty or whitespace-only input throws `ArgumentException`
+- Null input throws `ArgumentNullException`

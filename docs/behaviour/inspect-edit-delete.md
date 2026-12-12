@@ -16,7 +16,7 @@ string sharedSecret = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
 
 // Generate and inspect current code
 string code = steamGuard.GenerateAuthenticationCode(sharedSecret);
-Console.WriteLine($"Code: {code}"); // e.g., "R73NH"
+Console.WriteLine($"Code: {code}"); // five-character Steam code
 Console.WriteLine($"Length: {code.Length}"); // Always 5
 Console.WriteLine($"Valid chars: {string.Join("", code.Distinct().OrderBy(c => c))}"); // Subset of 23456789BCDFGHJKMNPQRTVWXY
 ```
@@ -51,10 +51,10 @@ string sharedSecret = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
 // 5. Steam alphabet mapping
 
 // For debugging, use FixedTimeStepProvider to freeze time
-var fixedProvider = new FixedTimeStepProvider(55752480);
+var fixedProvider = new FixedTimeStepProvider(613);
 var debugGuard = new SteamGuard(fixedProvider);
 string code = debugGuard.GenerateAuthenticationCode(sharedSecret);
-// Code will always be "R73NH" for this time step
+// Output is deterministic for this fixed time step
 ```
 
 ### Inspecting Dependencies
@@ -119,7 +119,7 @@ string secret = await secretClient.GetSecretAsync("steam-shared-secret");
 
 ```xml
 <!-- SteamGuard.TOTP.csproj -->
-<PackageReference Include="SteamGuard.TOTP" Version="1.0.0" />
+<PackageReference Include="SteamGuard.TOTP" Version="1.1.2" />
 ```
 
 #### Updating Dependencies

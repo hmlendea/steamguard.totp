@@ -44,11 +44,12 @@ All public members have XML documentation comments:
 /// <summary>
 /// Generates a Steam Guard authentication code from a Base32-encoded shared secret.
 /// </summary>
-/// <param name="sharedSecret">Base32-encoded shared secret (case-insensitive).</param>
+/// <param name="totpKey">Base32-encoded shared secret (case-insensitive).</param>
 /// <returns>5-character authentication code using Steam alphabet.</returns>
-/// <exception cref="ArgumentNullException">Thrown when sharedSecret is null.</exception>
-/// <exception cref="ArgumentException">Thrown when sharedSecret is empty or invalid Base32.</exception>
-public string GenerateAuthenticationCode(string sharedSecret)
+/// <exception cref="ArgumentNullException">Thrown when totpKey is null.</exception>
+/// <exception cref="ArgumentException">Thrown when totpKey is empty or whitespace.</exception>
+/// <exception cref="FormatException">Thrown when totpKey contains invalid Base32 characters.</exception>
+public string GenerateAuthenticationCode(string totpKey)
 ```
 
 ## Searching for Functionality
@@ -107,7 +108,7 @@ SteamGuard.TOTP (namespace)
 ### Online Documentation
 
 - **NuGet Package**: https://www.nuget.org/packages/SteamGuard.TOTP
-- **GitHub Repository**: https://github.com/horatiu/steamguard.totp
+- **GitHub Repository**: https://github.com/hmlendea/steamguard.totp
 - **API Reference**: See `docs/api-reference/INDEX.md`
 
 ### Local Documentation

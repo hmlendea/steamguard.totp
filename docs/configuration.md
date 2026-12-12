@@ -162,12 +162,12 @@ builder.Services.AddSingleton<ITimeStepProvider, CustomTimeStepProvider>();
     <Nullable>enable</Nullable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>SteamGuard.TOTP</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.1.2</Version>
     <Authors>Horatiu</Authors>
     <Description>Steam Guard TOTP code generator</Description>
     <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/horatiu/steamguard.totp</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/horatiu/steamguard.totp</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/hmlendea/steamguard.totp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/hmlendea/steamguard.totp</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>steam;totp;guard;authentication;2fa</PackageTags>
   </PropertyGroup>

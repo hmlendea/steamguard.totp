@@ -7,7 +7,7 @@
 | **Namespace** | `SteamGuard.TOTP` |
 | **Assembly** | `SteamGuard.TOTP.dll` |
 | **Package** | `SteamGuard.TOTP` |
-| **Since** | 1.0.0 |
+| **Since** | 1.1.0 |
 
 ## Interface Definition
 
@@ -141,13 +141,12 @@ public class AuthService
 [Test]
 public void GenerateCode_WithKnownTimeStep_ReturnsExpectedCode()
 {
-    // Time step for 2023-01-01T12:00:00Z = 1672574400 / 30 = 55752480
-    var provider = new FixedTimeStepProvider(55752480);
+    var provider = new FixedTimeStepProvider(613);
     var steamGuard = new SteamGuard(provider);
 
-    string code = steamGuard.GenerateAuthenticationCode("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ");
-    
-    Assert.That(code, Is.EqualTo("R73NH"));
+    string code = steamGuard.GenerateAuthenticationCode("DPNAMYILQFCAOTVS32XGGV3DSX5JYSP3");
+
+    Assert.That(code, Is.EqualTo("D57RM"));
 }
 ```
 

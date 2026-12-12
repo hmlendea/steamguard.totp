@@ -59,7 +59,7 @@ This document records key architectural and design decisions for the SteamGuard.
 **Rationale:**
 - Steam-specific alphabet excludes ambiguous characters
 - Matches Steam mobile authenticator exactly
-- 32 characters = base-32 encoding of truncated HMAC
+- 26 characters, so the truncated HMAC is reduced by repeated modulo and division by 26
 
 ### 6. No Input Validation
 
@@ -223,7 +223,7 @@ This document records key architectural and design decisions for the SteamGuard.
 | 003 | 30-second interval fixed | 2026 | Active |
 | 004 | 5-character output fixed | 2026 | Active |
 | 005 | Steam alphabet fixed | 2026 | Active |
-| 006 | No input validation | 2026 | Active |
+| 006 | Validate required and Base32 input | 2026 | Active |
 | 007 | Base32 without padding | 2026 | Active |
 | 008 | NuciExtensions for time | 2026 | Active |
 | 009 | Single target net10.0 | 2026 | Active |

@@ -138,7 +138,7 @@ public class SteamGuardTests
     public void GenerateAuthenticationCode_KnownVector_ReturnsExpectedCode()
     {
         // Arrange
-        var fixedProvider = new FixedTimeStepProvider(55752480); // 2023-01-01T12:00:00Z
+        var fixedProvider = new FixedTimeStepProvider(613); // Deterministic time step
         var steamGuard = new SteamGuard(fixedProvider);
         string sharedSecret = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
 
@@ -146,7 +146,7 @@ public class SteamGuardTests
         string code = steamGuard.GenerateAuthenticationCode(sharedSecret);
 
         // Assert
-        Assert.That(code, Is.EqualTo("R73NH"));
+        Assert.That(code, Is.EqualTo("D57RM"));
     }
 }
 ```

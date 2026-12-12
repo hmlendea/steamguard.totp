@@ -7,7 +7,7 @@ This document provides a summary of all public API members in the SteamGuard.TOT
 | Property | Value |
 |----------|-------|
 | **Package ID** | `SteamGuard.TOTP` |
-| **Version** | 1.1.1 |
+| **Version** | 1.1.2 |
 | **Target Framework** | `net10.0` |
 | **Namespace** | `SteamGuard.TOTP` |
 | **License** | GPL-3.0-or-later |
@@ -73,7 +73,7 @@ public class AuthService
 {
     private readonly ISteamGuard steamGuard;
     public AuthService(ISteamGuard steamGuard) => this.steamGuard = steamGuard;
-    
+
     public string GetSteamCode(string sharedSecret) => steamGuard.GenerateAuthenticationCode(sharedSecret);
 }
 ```

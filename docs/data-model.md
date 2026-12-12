@@ -38,7 +38,7 @@ Steam Secret:    GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ
 | **Type** | `long` |
 | **Unit** | 30-second intervals |
 | **Epoch** | Unix epoch (1970-01-01T00:00:00Z) |
-| **Example** | `55752480` (for 2023-01-01T12:00:00Z) |
+| **Example** | `613` |
 
 #### Calculation
 
@@ -54,9 +54,9 @@ timeStep = floor(unixTimeSeconds / 30)
 |----------|-------|
 | **Type** | `string` |
 | **Length** | 5 characters |
-| **Alphabet** | `23456789BCDFGHJKMNPQRTVWXY` (26 chars) |
+| **Alphabet** | `23456789BCDFGHJKMNPQRTVWXY` (26 characters used of the 32-character alphabet) |
 | **Case** | Uppercase |
-| **Example** | `R73NH` |
+| **Example** | `D57RM` |
 
 #### Steam Alphabet
 
@@ -95,8 +95,8 @@ Output (bytes):  [0x00, 0x46, 0x6F, 0x6F, 0x42, 0x61, 0x72, ...]
 #### Example
 
 ```
-timeStep = 55752480
-bytes = [0x00, 0x00, 0x00, 0x00, 0x03, 0x52, 0x9A, 0x80]
+timeStep = 613
+bytes = [0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x65]
 ```
 
 ### HMAC-SHA1 Hash
@@ -290,9 +290,9 @@ All data exists only during method execution:
 
 | Secret | Time Step | Expected Code |
 |--------|-----------|---------------|
-| `GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ` | 55752480 | `R73NH` |
-| `GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ` | 0 | `24682` |
-| `GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ` | 1 | `87654` |
+| `DPNAMYILQFCAOTVS32XGGV3DSX5JYSP3` | 613 | `D57RM` |
+| `E4VVBJK7RU43Q2V1VSZC14BXMMH3ZLPB` | 1 | `P8JF7` |
+| `SQUTXBT56XIDXZ63UBVVMK3ORG4ZDRCF` | 873 | `W28WD` |
 
 ### Data Size Summary
 

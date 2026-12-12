@@ -33,6 +33,7 @@ SteamGuard.TOTP is a lightweight .NET library for generating Steam Guard authent
 ### API Reference
 - [API Reference Index](./api-reference/INDEX.md) — Endpoint summary table (N/A for library)
 - [ISteamGuard Reference](./api-reference/isteamguard.md) — Public interface documentation
+- [ITimeStepProvider Reference](./api-reference/itimestep-provider.md) — Time-step provider contract
 
 ### Data & State
 - [Data Model](./data-model.md) — Domain entities, relationships (minimal for this library)
@@ -66,6 +67,6 @@ SteamGuard.TOTP is a lightweight .NET library for generating Steam Guard authent
 
 ## Maintenance Metadata
 
-- **Last reviewed:** 2026-10-11
+- **Last reviewed:** 2026-12-12
 - **Owner:** Horațiu Mlendea
 - **Coverage status:** Complete for current library scope

@@ -114,8 +114,8 @@ sequenceDiagram
     Note right of SG: 4. Steam alphabet mapping
     SG->>SG: GenerateCodeFromBinCode(binCode)
     loop 5 iterations
-        SG->>SG: code += alphabet[binCode % 32]
-        SG->>SG: binCode /= 32
+        SG->>SG: code += alphabet[binCode % 26]
+        SG->>SG: binCode /= 26
     end
     SG-->>Caller: "D57RM"
 ```
@@ -134,27 +134,29 @@ sequenceDiagram
 ### Base32 Decoding (`EncodeToBase32`)
 
 ```csharp
-static readonly string AllowedTotpKeyCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+private const string Base32Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
-static byte[] EncodeToBase32(string source)
+private static byte[] EncodeToBase32(string source)
 {
-    string bits = source
-        .ToUpper()
-        .ToCharArray()
-        .Select(c => Convert.ToString(AllowedTotpKeyCharacters.IndexOf(c), 2).PadLeft(5, '0'))
-        .Aggregate((a, b) => a + b);
+    string bits = string.Concat(
+        source
+            .ToUpperInvariant()
+            .Select(character => Convert.ToString(GetBase32Value(character), 2).PadLeft(5, '0')));
 
-    return Enumerable
-        .Range(0, bits.Length / 8)
-        .Select(i => Convert.ToByte(bits.Substring(i * 8, 8), 2))
-        .ToArray();
+    byte[] bytes = new byte[bits.Length / 8];
+    for (int index = 0; index < bytes.Length; index += 1)
+    {
+        bytes[index] = Convert.ToByte(bits.Substring(index * 8, 8), 2);
+    }
+
+    return bytes;
 }
 ```
 
 - **Alphabet:** `A-Z`, `2-7` (32 chars, RFC 4648)
 - **No padding:** Input length must be multiple of 8 chars (40 bits → 5 bytes)
 - **Case-insensitive:** Input converted to upper case
-- **No validation:** Invalid chars return index -1 → exception in `Convert.ToString`
+- **Validation:** Null and blank keys are rejected; invalid Base32 characters throw `FormatException`
 
 ### Time Step Calculation (`TimeStepProvider`)
 
@@ -215,9 +217,9 @@ static string GenerateCodeFromBinCode(int binCode)
 }
 ```
 
-- **Alphabet:** 32 characters (excludes 0, 1, 8, I, L, O, U, Z)
+- **Alphabet:** 26 characters (excludes 0, 1, 8, I, L, O, U, Z)
 - **Length:** 5 characters fixed
-- **Encoding:** Base-32 representation of binCode (least significant digit first)
+- **Encoding:** Repeated modulo and division by 26 (least significant digit first)
 
 ## Design Constraints (Implementation-Level)
 
@@ -227,7 +229,7 @@ static string GenerateCodeFromBinCode(int binCode)
 | 30-second interval | `TimeStepProvider.Interval` | TOTP RFC 6238 |
 | 5-character output | `SteamGuard.CodeLength` | Steam Guard specification |
 | Fixed alphabet | `SteamGuard.AuthenticationCodeAlphabet` | Steam Guard specification |
-| No input validation | `SteamGuard.GenerateAuthenticationCode` | Minimal API; caller responsibility |
+| Input validation | `SteamGuard.GenerateAuthenticationCode` | Rejects null/blank keys and invalid Base32 characters |
 | No threading model | N/A | Stateless → inherently thread-safe |
 | net10.0 only | `.csproj` | Modern .NET; no multi-targeting |
 

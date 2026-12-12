@@ -128,7 +128,7 @@ steamguard.totp/
 ```xml
 <TargetFramework>net10.0</TargetFramework>
 <RootNamespace>SteamGuard.TOTP</RootNamespace>
-<Version>1.1.1</Version>
+<Version>1.1.2</Version>
 <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
 <RepositoryUrl>https://github.com/hmlendea/steamguard.totp</RepositoryUrl>
 ```

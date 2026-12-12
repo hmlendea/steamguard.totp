@@ -102,7 +102,7 @@ Possible causes:
 ### How do I test with fixed time?
 
 ```csharp
-var provider = new FixedTimeStepProvider(55752480); // Specific time step
+var provider = new FixedTimeStepProvider(613); // Specific time step
 var steamGuard = new SteamGuard(provider);
 string code = steamGuard.GenerateAuthenticationCode(secret);
 ```

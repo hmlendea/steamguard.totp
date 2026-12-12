@@ -21,7 +21,7 @@ SteamGuard.TOTP is a lightweight .NET library that generates Steam Guard authent
 - Backup codes
 - Multi-device synchronization
 - Any persistence or caching
-- Input validation (caller responsibility)
+- Secret lifecycle management beyond required input validation
 
 ## Entry Points
 

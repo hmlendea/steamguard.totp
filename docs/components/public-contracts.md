@@ -36,9 +36,9 @@ public interface ISteamGuard
 **Exceptions:**
 | Exception | Condition |
 |-----------|-----------|
-| `NullReferenceException` | `totpKey` is null |
-| `InvalidOperationException` | `totpKey` is empty string |
-| `ArgumentException` | `totpKey` contains characters not in Base32 alphabet |
+| `ArgumentNullException` | `totpKey` is null |
+| `ArgumentException` | `totpKey` is empty or whitespace |
+| `FormatException` | `totpKey` contains characters outside the Base32 alphabet |
 
 **Thread safety:** Implementation must be thread-safe (stateless contract)
 
@@ -86,7 +86,7 @@ public interface ITimeStepProvider
 
 ### Contract Invariants
 
-1. Returns non-negative value for dates after Unix epoch
+1. Returns the Unix epoch elapsed time divided into 30-second intervals
 2. Increments by 1 every 30 seconds
 3. No side effects
 4. No I/O operations
@@ -120,7 +120,7 @@ public class MyService
 {
     private readonly ISteamGuard steamGuard;
     public MyService(ISteamGuard steamGuard) => this.steamGuard = steamGuard;
-    
+
     public string GetCode(string secret) => steamGuard.GenerateAuthenticationCode(secret);
 }
 ```

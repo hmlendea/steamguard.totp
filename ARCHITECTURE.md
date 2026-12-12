@@ -181,10 +181,13 @@ The principal dependency rules are:
 ## ✅ Testing and Verification
 
 The test project `SteamGuard.TOTP.UnitTests` verifies:
-- Correct code generation against known TOTP test vectors (RFC 4226 / Steam-specific)
+- Correct code generation against known Steam-compatible test vectors
 - Code length and character set compliance
 - Deterministic output via `FixedTimeStepProvider` test double
-- Edge cases: empty string throws `InvalidOperationException`, null throws `NullReferenceException`
+- Lowercase key normalisation and changing time steps
+- Null, blank, and invalid Base32 input exceptions
+
+The test projects `SteamGuard.TOTP.IntegrationTests` and `SteamGuard.TOTP.ArchitectureTests` add reference-agreement, concurrency, statelessness, provider, and architecture/convention coverage.
 
 The test project `SteamGuard.TOTP.ArchitectureTests` enforces the documented architecture and project conventions:
 - Public API surface, interface implementations, and documented signatures
@@ -210,7 +213,7 @@ dotnet test --verbosity normal
 - **Time step fixed to 30 seconds:** Per TOTP RFC 6238 and Steam implementation
 - **Code length fixed to 5 characters:** Steam-specific; not configurable
 - **Alphabet fixed to Steam character set:** Excludes ambiguous characters (0, 1, 8, I, L, O, U, Z)
-- **No input validation:** Library assumes valid Base32 input; callers should validate if needed
+- **Input validation:** Null and blank keys throw argument exceptions; characters outside the Base32 alphabet throw `FormatException`
 - **No threading guarantees documented:** Implementation is stateless and thread-safe by design, but not explicitly specified
 - **Single target framework (net10.0):** No multi-targeting; consumers must use .NET 10+
 - **GPL-3.0-or-later license:** Copyleft; imposes licensing obligations on consumers
@@ -228,8 +231,8 @@ dotnet test --verbosity normal
 |------|-----------------|
 | Public contracts | `SteamGuard.TOTP/ISteamGuard.cs`, `SteamGuard.TOTP/ITimeStepProvider.cs` |
 | Core implementation | `SteamGuard.TOTP/SteamGuard.cs`, `SteamGuard.TOTP/TimeStepProvider.cs` |
-| Test utilities | `SteamGuard.TOTP.UnitTests/Utils/FixedTimeStepProvider.cs` |
-| Tests | `SteamGuard.TOTP.UnitTests/SteamGuardTests.cs` |
+| Test utilities | `SteamGuard.TOTP.UnitTests/Utils/FixedTimeStepProvider.cs`, `SteamGuard.TOTP.IntegrationTests/TimeSteps/` |
+| Tests | `SteamGuard.TOTP.UnitTests/`, `SteamGuard.TOTP.IntegrationTests/` |
 | Architecture tests | `SteamGuard.TOTP.ArchitectureTests/` |
 | Build configuration | `SteamGuard.TOTP/SteamGuard.TOTP.csproj`, `SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj`, `SteamGuard.TOTP.ArchitectureTests/SteamGuard.TOTP.ArchitectureTests.csproj` |
 | Solution | `SteamGuard.TOTP.slnx` |

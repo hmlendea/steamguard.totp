@@ -37,7 +37,7 @@ for (long i = step - 1; i <= step + 1; i++)
 
 ### 2. ArgumentNullException
 
-**Error**: `ArgumentNullException: Shared secret cannot be null. (Parameter 'sharedSecret')`
+**Error**: `ArgumentNullException` with `ParamName` equal to `totpKey`.
 
 **Cause**: Passing `null` to `GenerateAuthenticationCode`.
 
@@ -52,9 +52,9 @@ string code = steamGuard.GenerateAuthenticationCode(sharedSecret);
 
 ### 3. ArgumentException (Empty)
 
-**Error**: `ArgumentException: Shared secret cannot be empty. (Parameter 'sharedSecret')`
+**Error**: `ArgumentException` with `ParamName` equal to `totpKey`.
 
-**Cause**: Passing empty string or whitespace-only string.
+**Cause**: Passing an empty or whitespace-only string.
 
 **Solution**:
 ```csharp
@@ -66,9 +66,9 @@ string code = steamGuard.GenerateAuthenticationCode(sharedSecret.Trim());
 
 ### 4. FormatException (Invalid Base32)
 
-**Error**: `FormatException: Invalid Base32 string: contains invalid characters.`
+**Error**: `FormatException` reporting that the TOTP key contains a character outside the Base32 alphabet.
 
-**Cause**: Secret contains characters outside Base32 alphabet (A-Z, 2-7).
+**Cause**: The key contains characters outside the Base32 alphabet (`A-Z`, `2-7`).
 
 **Solution**:
 ```csharp
@@ -119,7 +119,7 @@ using SteamGuard.TOTP;
 [Test]
 public void MyTest()
 {
-    var provider = new FixedTimeStepProvider(55752480); // Fixed time
+    var provider = new FixedTimeStepProvider(613); // Fixed time
     var guard = new SteamGuard(provider);
     // ...
 }
@@ -214,9 +214,9 @@ public class DebugSteamGuard : ISteamGuard
     {
         Console.WriteLine($"Input secret length: {sharedSecret?.Length}");
         Console.WriteLine($"Input secret (masked): {sharedSecret?[..2]}***{sharedSecret[^2..]}");
-        
+
         string code = _inner.GenerateAuthenticationCode(sharedSecret);
-        
+
         Console.WriteLine($"Output code: {code}");
         return code;
     }
@@ -232,28 +232,28 @@ public static void DebugGeneration(string secret, long timeStep)
     // 1. Decode Base32
     byte[] key = Base32Decode(secret);
     Console.WriteLine($"Key: {BitConverter.ToString(key)}");
-    
+
     // 2. Time step bytes
     byte[] timeBytes = BitConverter.GetBytes(IPAddress.HostToNetworkOrder(timeStep));
     Console.WriteLine($"Time bytes: {BitConverter.ToString(timeBytes)}");
-    
+
     // 3. HMAC-SHA1
     using var hmac = new HMACSHA1(key);
     byte[] hash = hmac.ComputeHash(timeBytes);
     Console.WriteLine($"Hash: {BitConverter.ToString(hash)}");
-    
+
     // 4. Truncation
     int offset = hash[19] & 0xF;
-    int binary = (hash[offset] & 0x7F) << 24 | 
-                 (hash[offset + 1] & 0xFF) << 16 | 
-                 (hash[offset + 2] & 0xFF) << 8 | 
+    int binary = (hash[offset] & 0x7F) << 24 |
+                 (hash[offset + 1] & 0xFF) << 16 |
+                 (hash[offset + 2] & 0xFF) << 8 |
                  (hash[offset + 3] & 0xFF);
     Console.WriteLine($"Binary: {binary}");
-    
+
     // 5. Modulo
     int codeNum = binary % 10000000;
     Console.WriteLine($"Code num: {codeNum}");
-    
+
     // 6. Alphabet mapping
     const string alphabet = "23456789BCDFGHJKMNPQRTVWXY";
     string code = "";
@@ -270,7 +270,7 @@ public static void DebugGeneration(string secret, long timeStep)
 
 ### Resources
 
-1. **GitHub Issues**: https://github.com/horatiu/steamguard.totp/issues
+1. **GitHub Issues**: https://github.com/hmlendea/steamguard.totp/issues
 2. **Documentation**: `docs/INDEX.md`
 3. **Source Code**: `SteamGuard.TOTP/SteamGuard.cs`
 
