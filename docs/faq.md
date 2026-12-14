@@ -198,7 +198,7 @@ Only if you also make your software GPL-3.0-or-later compatible.
 
 1. Ensure .NET 10 SDK installed
 2. Run `dotnet restore`
-3. Check NuciExtensions version (6.0.3)
+3. Check NuciExtensions version (6.0.4)
 
 ### Tests fail
 

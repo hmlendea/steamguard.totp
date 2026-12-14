@@ -95,7 +95,7 @@ if (!SteamGuardValidator.IsValidSharedSecret(secret))
 ```bash
 dotnet restore
 # Or
-dotnet add package NuciExtensions --version 6.0.3
+dotnet add package NuciExtensions --version 6.0.4
 ```
 
 #### CS0246: Type Not Found

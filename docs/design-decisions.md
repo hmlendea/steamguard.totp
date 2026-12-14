@@ -94,7 +94,7 @@ This document records key architectural and design decisions for the SteamGuard.
 - Well-tested library dependency
 - Single responsibility: time calculation delegated
 
-**Dependency:** `NuciExtensions` 6.0.3 (compile-time only)
+**Dependency:** `NuciExtensions` 6.0.4 (compile-time only)
 
 ### 9. Single Target Framework (net10.0)
 

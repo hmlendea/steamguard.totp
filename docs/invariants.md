@@ -176,7 +176,7 @@ timeStep = floor(unixTimeSeconds / 30)
 
 | Property | Invariant |
 |----------|-----------|
-| Version | 6.0.3 (pinned) |
+| Version | 6.0.4 (pinned) |
 | Usage | `DateTimeExtensions.GetElapsedUnixTime()` only |
 | Compile-time only | No runtime dependency beyond BCL |
 

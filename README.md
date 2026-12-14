@@ -169,7 +169,7 @@ Create a GitHub release to trigger the repository's release workflows. The workf
 
 | Package | Version | Scope | Purpose |
 |---------|---------|-------|---------|
-| `NuciExtensions` | `6.0.3` | Runtime | Provides elapsed Unix time calculation for the default time-step provider. |
+| `NuciExtensions` | `6.0.4` | Runtime | Provides elapsed Unix time calculation for the default time-step provider. |
 
 ## ⚙️ GitHub Actions
 

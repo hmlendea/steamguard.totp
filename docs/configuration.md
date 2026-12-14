@@ -173,7 +173,7 @@ builder.Services.AddSingleton<ITimeStepProvider, CustomTimeStepProvider>();
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NuciExtensions" Version="6.0.3" />
+    <PackageReference Include="NuciExtensions" Version="6.0.4" />
   </ItemGroup>
 </Project>
 ```
