@@ -260,7 +260,7 @@ dotnet test SteamGuard.TOTP.ArchitectureTests/SteamGuard.TOTP.ArchitectureTests.
 ```yaml
 # .github/workflows/dotnet.yml
 - name: Test
-  run: dotnet test SteamGuard.TOTP.slnx --configuration Release --no-build --logger "trx"
+  run: dotnet test --no-build --verbosity normal
 ```
 
 ### Quality Gates
