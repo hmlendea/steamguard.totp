@@ -126,10 +126,10 @@ string secret = await secretClient.GetSecretAsync("steam-shared-secret");
 
 ```bash
 # Update NuciExtensions
-dotnet add SteamGuard.TOTP/SteamGuard.TOTP.csproj package NuciExtensions --version 5.3.2
+dotnet add SteamGuard.TOTP/SteamGuard.TOTP.csproj package NuciExtensions --version 6.0.4
 
 # Update test packages
-dotnet add SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj package NUnit --version 4.6.0
+dotnet add SteamGuard.TOTP.UnitTests/SteamGuard.TOTP.UnitTests.csproj package NUnit --version 5.0.0
 ```
 
 #### Changing Target Framework

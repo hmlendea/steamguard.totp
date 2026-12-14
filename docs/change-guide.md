@@ -22,7 +22,7 @@ This project follows [Semantic Versioning 2.0.0](https://semver.org/):
 |-----------|---------|
 | Library | 1.1.3 |
 | .NET Target | net10.0 |
-| NuciExtensions | 6.0.3 |
+| NuciExtensions | 6.0.4 |
 
 ## Types of Changes
 

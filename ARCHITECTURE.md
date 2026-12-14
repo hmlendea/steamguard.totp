@@ -152,7 +152,7 @@ The principal dependency rules are:
 
 | Dependency | Responsibility | Integration Boundary | Architectural Consequence |
 |------------|----------------|----------------------|---------------------------|
-| `NuciExtensions` (6.0.3) | Provides `DateTimeExtensions.GetElapsedUnixTime` for Unix time calculation | `TimeStepProvider` | Compile-time only; no runtime network calls; version pinned in csproj |
+| `NuciExtensions` (6.0.4) | Provides `DateTimeExtensions.GetElapsedUnixTime` for Unix time calculation | `TimeStepProvider` | Compile-time only; no runtime network calls; version pinned in csproj |
 | `System.Security.Cryptography` (BCL) | Provides `HMACSHA1` for TOTP HMAC computation | `SteamGuard.ComputeTotp` | Part of .NET runtime; no separate versioning |
 | `Microsoft.NET.Test.Sdk`, `NUnit`, `Moq`, `NUnit3TestAdapter` | Test framework and mocking | `SteamGuard.TOTP.UnitTests` project | Test-only; not included in NuGet package |
 | `TngTech.ArchUnitNET.NUnit`, `Microsoft.CodeAnalysis.CSharp` | Compiled dependency rules and Roslyn source analysis | `SteamGuard.TOTP.ArchitectureTests` project | Test-only; not included in NuGet package |

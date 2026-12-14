@@ -135,7 +135,7 @@ steamguard.totp/
 ```
 
 **Dependencies:**
-- `NuciExtensions` 6.0.3 (for `DateTimeExtensions.GetElapsedUnixTime`)
+- `NuciExtensions` 6.0.4 (for `DateTimeExtensions.GetElapsedUnixTime`)
 
 ### SteamGuard.TOTP.UnitTests.csproj
 

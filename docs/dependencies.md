@@ -12,7 +12,7 @@ flowchart TD
     end
 
     subgraph "External Dependencies"
-        NuciExt[NuciExtensions 6.0.3]
+        NuciExt[NuciExtensions 6.0.4]
         BCL[System.Security.Cryptography<br/>System.Net<br/>System.Linq]
     end
 
@@ -44,7 +44,7 @@ flowchart TD
 
 | Dependency | Version | Type | Used By | Purpose |
 |------------|---------|------|---------|---------|
-| `NuciExtensions` | 6.0.3 | NuGet package | `TimeStepProvider` | `DateTimeExtensions.GetElapsedUnixTime` for Unix time calculation |
+| `NuciExtensions` | 6.0.4 | NuGet package | `TimeStepProvider` | `DateTimeExtensions.GetElapsedUnixTime` for Unix time calculation |
 
 ### Transitive Dependencies
 
@@ -113,7 +113,7 @@ flowchart LR
 
 | Dependency | Version | Pinning Strategy |
 |------------|---------|-----------------|
-| `NuciExtensions` | 6.0.3 | Exact version in csproj |
+| `NuciExtensions` | 6.0.4 | Exact version in csproj |
 | `Microsoft.NET.Test.Sdk` | 18.13.0 | Exact version in csproj |
 | `NUnit` | 5.0.0 | Exact version in csproj |
 | `NUnit3TestAdapter` | 6.4.0 | Exact version in csproj |
