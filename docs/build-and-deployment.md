@@ -203,7 +203,7 @@ dotnet nuget push ./nupkg/SteamGuard.TOTP.1.1.3.snupkg \
 
 ### GitHub Actions Workflow (`.github/workflows/dotnet.yml`)
 
-The CI workflow runs on pushes and pull requests targeting `master`. It checks out the repository, installs .NET 10, restores dependencies, builds the solution, and runs all tests.
+The CI workflow runs on pushes and pull requests targeting `master`. It checks out the repository, derives the .NET version from `SteamGuard.TOTP/SteamGuard.TOTP.csproj`, installs that SDK, restores dependencies, builds the solution, and runs all tests.
 
 ```yaml
 - name: Restore dependencies

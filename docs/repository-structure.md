@@ -163,7 +163,7 @@ steamguard.totp/
 - Triggers: push to `master`, PR to `master`
 - Jobs: Restore → Build → Test
 - Runner: `ubuntu-latest`
-- .NET version: `10.0.x`
+- .NET version: derived from the `TargetFramework` of `SteamGuard.TOTP/SteamGuard.TOTP.csproj`
 
 `.github/workflows/github-release.yml`:
 - Triggers: published GitHub Release
